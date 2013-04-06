@@ -44,7 +44,7 @@
 ### 1.0.1-1
  * Released on 03/21/2012
  * Sync with Logback 1.0.1
- * **NEW** Enable support for `SMTPAppender`
+ * **[NEW]** Enable support for `SMTPAppender`
 
 ### 1.0.0-4
  * Released on 12/31/2011
