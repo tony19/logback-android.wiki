@@ -47,4 +47,4 @@ Double-check your `logback-android` configuration. By default, `SMTPAppender` bu
 
 #### Why can't I step through `logback-android` code?
 
-The `logback-android` binaries are released without debug symbols to reduce the JAR size. You'll need to recompile with the debug profile (`mvm -Pdebug package`) to get debug symbols and line information in order for breakpoints and stepping to work properly. You can also check the [`SNAPSHOTS` repository](https://oss.sonatype.org/content/repositories/snapshots/com/github/tony19/), which normally contain JARs built with the debug profile.
+The `logback-android` binaries are released without debug symbols to reduce the JAR size. You'll need to recompile with the debug profile (`mvm -Pdebug package`) to get debug symbols and line information in order for breakpoints and stepping to work properly. You can also check the [`SNAPSHOTS` repository](https://oss.sonatype.org/content/repositories/snapshots/com/github/tony19/), which normally contains JARs built with the debug profile.
