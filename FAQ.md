@@ -1,0 +1,50 @@
+#### What's the difference between `logback` and `logback-android`?
+`logback-android` and `logback` are fundamentally the same, except `logback` proper uses language classes that are not available to Android; and thus those are either rewritten or ommitted. Plus, `logback-android` has features that are specific to Android (e.g., `LogcatAppender`).
+
+Most (if not all) core features from `logback` are carried over; but the following features are **NOT** supported in `logback-android`:
+
+ * `logback-access`
+ * Groovy configuration
+ * Janino configuration  (conditionals in XML, etc.)
+ * JMS, JMX, JNDI, and Servlets
+
+#### Why would I use `logback-android` when I can use `os.android.Log`?
+`logback-android` includes the same features as `os.android.Log` via `LogcatAppender`, but can do much more.
+
+#### When does `logback.xml` actually get read from my application?
+
+The XML file at `assets/logback.xml` is read on the first call to `org.slf4j.LoggerFactory.getLogger(…)` from your application code. If it doesn't exist, `logback-android` silently does nothing (and logging is disabled).
+
+#### Why do I get `NetworkOnMainThreadException` when I use `SocketAppender` or `SyslogAppender`?
+
+This [exception](http://developer.android.com/reference/android/os/NetworkOnMainThreadException.html) indicates that these network-dependent appenders were invoked from the main thread (e.g., by logging statements) while your Android application has [_Strict Mode_](http://developer.android.com/reference/android/os/StrictMode.html) enabled. You can work around this by using these appenders via the [`AsyncAppender`](http://logback.qos.ch/manual/appenders.html#AsyncAppender), which calls the appenders asynchronously thereby avoiding the exception.
+
+#### Why doesn't logback-android pick up the changes I just made to `logback.xml` even after I restarted my app? Is auto-config broken?
+
+Auto-configuration occurs only once at initialization when the first logger in your application is instantiated. Android doesn't necessarily end the application when it disappears from view. In order to restart the app (and thus reload the auto-config), you must first kill the app. You can use a TaskManager app or `adb` (the `kill` command).
+
+#### Why doesn't my `FileAppender` (or `RollingFileAppender`) write to the specified location?
+
+Verify that you have write-permissions for the specified file location.
+
+Make sure to specify the *absolute path* to a location that your application has write-permissions.
+
+To write to the SD card, your application must have the [`WRITE_EXTERNAL_STORAGE`](http://developer.android.com/reference/android/Manifest.permission.html#WRITE_EXTERNAL_STORAGE) permission.
+
+#### Why won't my `ConsoleAppender` output to `logcat`?
+
+The `LogcatAppender` is recommended over `ConsoleAppender`, but you may still use the `ConsoleAppender` if you wish.
+
+The `ConsoleAppender` writes to stdout, which is normally suppressed in devices (but is redirected by default in the emulator). The Android documentation provides [instructions](http://developer.android.com/guide/developing/tools/adb.html#stdout) to redirect the output of stdout to logcat with priority `INFO`. Also make sure your [logcat filter](http://developer.android.com/guide/developing/tools/adb.html#filteringoutput) allows the `INFO` level.
+
+#### Why won't my `SMTPAppender` send email?
+Verify your application has the [`INTERNET`](http://developer.android.com/reference/android/Manifest.permission.html#INTERNET) permission.
+
+Verify you have the `javamail-android` libraries in your application class path.
+
+Double-check your `logback-android` configuration. By default, `SMTPAppender` buffers up 256 log entries and sends only `ERROR`-level messages. So, you wouldn't see the email until you've logged at least 256 errors. This is meant to prevent flooding the recipient's inbox. You can change this threshold by setting the [`<cyclicBufferTracker>`](http://logback.qos.ch/manual/appenders.html#smtpCyclicBufferTracker) property and by using a `TriggerEvaluator`, as described in the [user manual](http://logback.qos.ch/manual/appenders.html#SMTPAppender).
+
+
+#### Why can't I step through `logback-android` code?
+
+The `logback-android` binaries are released without debug symbols to reduce the JAR size. You'll need to recompile with the debug profile (`mvm -Pdebug package`) to get debug symbols and line information in order for breakpoints and stepping to work properly. You can also check the [`SNAPSHOTS` repository](https://oss.sonatype.org/content/repositories/snapshots/com/github/tony19/), which normally contain JARs built with the debug profile.
