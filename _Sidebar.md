@@ -8,7 +8,7 @@
 * [Changelog][4]
 * [FAQ][12]
 
- [4]: http://tony19.github.com/logback-android/changelog.html
+ [4]: https://github.com/tony19/logback-android/wiki/Changelog
  [5]: http://logback.qos.ch/manual/index.html
  [6]: http://tony19.github.com/logback-android/doc/1.0.8-1/
  [11]: https://github.com/tony19/logback-android/wiki/Appender-Notes
