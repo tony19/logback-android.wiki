@@ -1,0 +1,163 @@
+### [`FileAppender`](http://logback.qos.ch/manual/appenders.html#FileAppender)
+You can use the `<lazy>` flag with the [`FileAppender`](http://logback.qos.ch/manual/appenders.html#FileAppender) to allow lazy initialization (where the file is not created until the first write).
+
+Use absolute paths to a file destination where your application has write-permissions, such as `/data/data/<packagename>/files/`.
+
+*Example:*
+
+```
+<configuration>
+  <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+    <!-- lazy initialization: don't create the file until 1st write -->
+    <lazy>true</lazy>
+    
+    <file>/data/data/com.example/files/log.txt</file>
+    <encoder>
+      <pattern>%logger{35} - %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <root level="DEBUG">
+    <appender-ref ref="FILE" />
+  </root>
+</configuration>
+```
+
+***
+### [`SMTPAppender`](http://logback.qos.ch/manual/appenders.html#SMTPAppender)
+
+This appender requires the [`INTERNET`](http://developer.android.com/reference/android/Manifest.permission.html#INTERNET) permission.
+
+The `SMTPAppender` sends emails silently (and [asynchronously](http://logback.qos.ch/manual/appenders.html#smtpAsynchronousSending)) on Android. No user interaction is required.
+
+To use the `SMTPAppender`, you must include [`javamail-android`](https://code.google.com/p/javamail-android/downloads/list) in your application class path:
+
+ * activation.jar
+ * additional.jar
+ * mail.jar
+
+Otherwise, the appender will not initialize properly, and the following error will be seen in logcat during configuration:
+
+```
+I/System.out(919): 17:44:30,811 |-ERROR in ch.qos.logback.core.joran.action.AppenderAction - Could not create an Appender of type [ch.qos.logback.classic.net.SMTPAppender]. ch.qos.logback.core.util.DynamicClassLoadingException: Failed to instantiate type ch.qos.logback.classic.net.SMTPAppender
+I/System.out(919): 	at ch.qos.logback.core.util.DynamicClassLoadingException: Failed to instantiate type ch.qos.logback.classic.net.SMTPAppender
+[snip...]
+```
+
+Do not include the standard Sun/Oracle JavaMail API or JavaBeans activation framework (indicated in the [manual](http://logback.qos.ch/manual/appenders.html#SMTPAppender)) as they require packages not available in Android.
+
+*Example:*
+```xml
+<configuration>
+  <appender name="EMAIL" class="ch.qos.logback.classic.net.SMTPAppender">
+    <evaluator class="ch.qos.logback.classic.boolex.OnMarkerEvaluator">
+      <marker>NOTIFY_ADMIN</marker>
+    </evaluator>
+    <cyclicBufferTracker class="ch.qos.logback.core.spi.CyclicBufferTrackerImpl">
+      <!-- send 10 log entries per email -->
+      <bufferSize>10</bufferSize>
+    </cyclicBufferTracker>
+    <smtpHost>smtp.gmail.com</smtpHost>
+    <smtpPort>465</smtpPort>
+    <SSL>true</SSL>
+    <username>foo@gmail.com</username>
+    <password>foo123</password>
+    <to>tony19@gmail.com</to>
+    <from>anyone@gmail.com</from>
+    <subject>%date{yyyyMMdd'T'HH:mm:ss.SSS}; %-5level; %msg</subject>
+    <layout class="ch.qos.logback.classic.html.HTMLLayout" />
+  </appender>
+
+  <root level="INFO">
+    <appender-ref ref="EMAIL" />
+  </root>
+</configuration>
+```
+
+…accompanied by Android activity:
+
+```java
+public class EmailActivity extends Activity {
+
+    static private final Logger LOG = LoggerFactory.getLogger(EmailActivity.class);
+    private static final Marker MARKER = MarkerFactory.getMarker("NOTIFY_ADMIN");
+
+    /** Called when the activity is first created. */
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.main);
+        
+        /* Get the button declared in our layout.xml, and
+         * set its click-event handler to log an error message
+         * (we had configured the logger to send an email).
+         */
+        final Button button = (Button) findViewById(R.id.button);
+        button.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+            	LOG.info(MARKER, "on marker email");
+            }
+    	});
+
+        LOG.info("end of onCreate");        
+    }
+}
+```
+
+***
+### [`SocketAppender`](http://logback.qos.ch/manual/appenders.html#SocketAppender), [`SyslogAppender`](http://logback.qos.ch/manual/appenders.html#SyslogAppender)
+
+This appender requires the [`INTERNET`](http://developer.android.com/reference/android/Manifest.permission.html#INTERNET) permission.
+
+Configuration can fail with the [`NetworkOnMainThreadException`](http://developer.android.com/reference/android/os/NetworkOnMainThreadException.html) if using these appenders to log messages from the main thread. To avoid this, use the `AsyncAppender` with these appenders, and set the `<lazy>` flag to not open the socket until the first write.
+
+*Example:*
+
+```xml
+<configuration>
+  <appender name="SOCKET" class="ch.qos.logback.classic.net.SocketAppender">
+  
+    <!-- lazy initialization: don't open socket until 1st write -->
+    <lazy>true</lazy>
+    
+    <remoteHost>${host}</remoteHost>
+    <port>${port}</port>
+    <reconnectionDelay>10000</reconnectionDelay>
+    <includeCallerData>${includeCallerData}</includeCallerData>
+  </appender>
+
+  <appender name="ASYNC" class="ch.qos.logback.classic.AsyncAppender">
+    <appender-ref ref="SOCKET" />
+  </appender>
+
+  <root level="DEBUG">
+    <appender-ref ref="ASYNC" />
+  </root>
+</configuration>
+```
+
+***
+### [`DBAppender`](http://logback.qos.ch/manual/appenders.html#DBAppender)
+To use the SQLite appender, include the [SQLite JDBC library](https://bitbucket.org/xerial/sqlite-jdbc) in your application's class path.
+
+The DB URL must point to a file that already exists; the file is not created automatically. If the file does not exist, an error is logged on write.
+
+*Example:*
+
+```xml
+<configuration>
+  <!-- db file must exist already! -->
+  <property name="DB_FILE" value="/data/data/com.example/files/logback.db"/>
+
+  <appender name="DB" class="ch.qos.logback.classic.db.DBAppender">
+    <connectionSource class="ch.qos.logback.core.db.DriverManagerConnectionSource">
+      <driverClass>org.sqlite.JDBC</driverClass>
+      <url>jdbc:sqlite:${DB_FILE}</url>
+    </connectionSource>
+  </appender>
+  
+  <root level="DEBUG" >
+    <appender-ref ref="DB" />
+  </root>
+</configuration>
+```
