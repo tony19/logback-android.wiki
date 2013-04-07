@@ -11,6 +11,15 @@ Most (if not all) core features from `logback` are carried over; but the followi
 #### Why would I use `logback-android` when I can use `os.android.Log`?
 `logback-android` includes the same features as `os.android.Log` via `LogcatAppender`, but can do much more.
 
+#### Why isn't `logback-android` printing any messages at initialization even when I've intentionally added syntax errors?
+It sounds like `logback-android` can't see your file. To troubleshoot the problem, turn on debugging by setting the debug flag in:
+
+    <configuration debug='true'>
+      ...
+    </configuration>
+
+This flag causes configuration logs to show in real-time.
+
 #### When does `logback.xml` actually get read from my application?
 
 The XML file at `assets/logback.xml` is read on the first call to `org.slf4j.LoggerFactory.getLogger(…)` from your application code. If it doesn't exist, `logback-android` silently does nothing (and logging is disabled).
