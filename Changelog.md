@@ -5,7 +5,7 @@
  * **[NEW]** Search only `assets/logback.xml` at initialization ([LBANDROID-12](https://tony19.atlassian.net/browse/LBANDROID-12)). This file could include other configurations (including `AndroidManifest.xml`) by using the newly-added `<includes>` tag in the configuration XML.
  * **[NEW]** Add lazy initialization for `FileAppender`, `SocketAppender`, and `SyslogAppender`. Set the `<lazy>` element in the appender's configuration when you want to open/create the resource on the first write instead of on appender's creation.
  * **[FIX]** Disallow multiple `OnConsoleStatusListener`s ([LBANDROID-14](https://tony19.atlassian.net/browse/LBANDROID-14))
- * **[FIX]** Disallow stack traces from `LogcatAppender`'s tag encoder ([Issue #34](https://github.com/tony19/logback-android/issues/34))
+ * **[FIX]** Don't append stack traces to log tag in `LogcatAppender` ([Issue #33](https://github.com/tony19/logback-android/issues/33))
  * **[FIX]** Remove a test dependency (`dom4j`) from release build ([Issue #26](https://github.com/tony19/logback-android/issues/26))
  * **[FIX]** Suppress unnecessary config log output ([Issue #27](https://github.com/tony19/logback-android/issues/27))
 
