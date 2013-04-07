@@ -1,5 +1,5 @@
 ### 1.0.8-1
- * Released on 04/07/2013
+ * Released on 04/06/2013
  * Sync with Logback 1.0.8
  * **[NEW]** Disable logging when no config found ([LBANDROID-15](https://tony19.atlassian.net/browse/LBANDROID-15))
  * **[NEW]** Search only `assets/logback.xml` at initialization ([LBANDROID-12](https://tony19.atlassian.net/browse/LBANDROID-12)). This file could include other configurations (including `AndroidManifest.xml`) by using the newly-added `<includes>` tag in the configuration XML.
