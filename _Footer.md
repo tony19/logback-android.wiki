@@ -1,1 +1,1 @@
-_**questions?**_ ask logback-user@qos.ch
+_**Questions?**_ Ask the mailing list: logback-user@qos.ch
