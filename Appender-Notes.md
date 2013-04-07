@@ -1,5 +1,5 @@
-### [`FileAppender`](http://logback.qos.ch/manual/appenders.html#FileAppender)
-You can use the `<lazy>` flag with the [`FileAppender`](http://logback.qos.ch/manual/appenders.html#FileAppender) to allow lazy initialization (where the file is not created until the first write).
+### [`FileAppender`](http://logback.qos.ch/manual/appenders.html#FileAppender), [`RollingFileAppender`](http://logback.qos.ch/manual/appenders.html#RollingFileAppender)
+You can use the `<lazy>` flag to allow lazy initialization (where the file is not created until the first write).
 
 Use absolute paths to a file destination where your application has write-permissions, such as `/data/data/<packagename>/files/`.
 
