@@ -407,9 +407,19 @@ Build
 
 License
 -------
-[Eclipse Public License, version 1][18];
-or (per the licensee's choosing)
-[GNU Lesser General Public License, version 2.1][19]
+logback-android: the reliable, generic, fast and flexible logging framework
+for Android.
+
+**Copyright &copy; 1999-2013, QOS.ch.** All rights reserved. 
+
+This program and the accompanying materials are dual-licensed under
+either the terms of the [Eclipse Public License v1.0][18] as published by
+the Eclipse Foundation
+ 
+  *or (per the licensee's choosing)*
+ 
+under the terms of the [GNU Lesser General Public License version 2.1][19]
+as published by the Free Software Foundation.
 
  [1]: http://logback.qos.ch
  [3]: http://tony19.github.com/logback-android
