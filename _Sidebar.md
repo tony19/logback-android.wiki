@@ -6,6 +6,7 @@
   * [`SocketAppender`, `SyslogAppender`][15]
   * [`DBAppender`][16]
 * [Changelog][4]
+* [License][17]
 * [FAQ][12]
 
  [4]: https://github.com/tony19/logback-android/wiki/Changelog
@@ -17,3 +18,4 @@
  [14]: https://github.com/tony19/logback-android/wiki/Appender-Notes#smtpappender
  [15]: https://github.com/tony19/logback-android/wiki/Appender-Notes#socketappender-syslogappender
  [16]: https://github.com/tony19/logback-android/wiki/Appender-Notes#dbappender
+ [17]: https://github.com/tony19/logback-android/wiki/Home#license

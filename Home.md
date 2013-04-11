@@ -405,6 +405,12 @@ Build
     mvn -f pom-uber.xml package -Dmy.project.version=1.0.8-1-SNAPSHOT
 
 
+License
+-------
+[Eclipse Public License, version 1][18];
+or (per the licensee's choosing)
+[GNU Lesser General Public License, version 2.1][19]
+
  [1]: http://logback.qos.ch
  [3]: http://tony19.github.com/logback-android
  [4]: https://github.com/tony19/logback-android/wiki/Changelog
@@ -419,3 +425,5 @@ Build
  [15]: https://github.com/tony19/logback-android/wiki/Appender-Notes#socketappender-syslogappender
  [16]: https://github.com/tony19/logback-android/wiki/Appender-Notes#socketappender-syslogappender
  [17]: https://github.com/tony19/logback-android/wiki/Appender-Notes#dbappender
+ [18]: http://www.eclipse.org/legal/epl-v10.html
+ [19]: http://www.gnu.org/licenses/lgpl-2.1.html
