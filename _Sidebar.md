@@ -18,4 +18,4 @@
  [14]: https://github.com/tony19/logback-android/wiki/Appender-Notes#smtpappender
  [15]: https://github.com/tony19/logback-android/wiki/Appender-Notes#socketappender-syslogappender
  [16]: https://github.com/tony19/logback-android/wiki/Appender-Notes#dbappender
- [17]: https://github.com/tony19/logback-android/wiki/Home#license
+ [17]: https://github.com/tony19/logback-android/wiki/#license
