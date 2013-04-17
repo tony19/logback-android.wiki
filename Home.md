@@ -10,7 +10,7 @@ The current version is **1.0.8-1**.
 Quick Start
 -----------
 1. Add [`logback-android`][9] and [`slf4j-api`][10] to your project class path.
-2. Configure `logback-android` using an [XML file](#configuration-via-xml) or [in-code statements](#configuration-in-code). Otherwise, logging is silently disabled.
+2. Configure `logback-android` using an [XML file](https://github.com/tony19/logback-android/wiki#configuration-via-xml) or [in-code statements](https://github.com/tony19/logback-android/wiki#configuration-in-code). Otherwise, logging is silently disabled.
 3. Use `slf4j-api` in your application to write logging statements as shown in the example below.
 
 *Example:*
