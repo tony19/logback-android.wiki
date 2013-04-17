@@ -80,9 +80,8 @@ Do not include the standard Sun/Oracle JavaMail API or JavaBeans activation fram
 public class EmailActivity extends Activity {
 
     static private final Logger LOG = LoggerFactory.getLogger(EmailActivity.class);
-    private static final Marker MARKER = MarkerFactory.getMarker("NOTIFY_ADMIN");
+    static private final Marker MARKER = MarkerFactory.getMarker("NOTIFY_ADMIN");
 
-    /** Called when the activity is first created. */
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
