@@ -88,18 +88,23 @@ public class EmailActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.main);
         
-        /* Get the button declared in our layout.xml, and
-         * set its click-event handler to log an error message
-         * (we had configured the logger to send an email).
-         */
+        // Get the button declared in our layout.xml, and
+        // set its click-event handler to log error messages.
         final Button button = (Button) findViewById(R.id.button);
         button.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-            	LOG.info(MARKER, "on marker email");
+                // Since the appender was configured with a buffer size
+                // of 10, we'll get 2 emails with 10 log entries each:
+                // one with 1-10, and another with 11-20. The last 5
+                // entries won't be emailed until another 5 entries
+                // are logged.
+                for (int i = 0; i < 25; i++) {
+            	    LOG.info(MARKER, "i = {}", i);
+                }
             }
     	});
 
-        LOG.info("end of onCreate");        
+        LOG.info("end of onCreate");
     }
 }
 ```
