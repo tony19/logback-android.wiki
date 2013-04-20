@@ -3,7 +3,7 @@ You can use the `<lazy>` flag to allow lazy initialization (where the file is no
 
 Use absolute paths to a file destination where your application has write-permissions, such as `/data/data/<packagename>/files/`.
 
-By default, an Android application has full permissions (read, write, execute, delete) for its **own files only**, which means other applications can't [easily] read your files (which is meant to protect your files from malicious apps).  `logback-android` does not change the permissions of the files it creates/writes. That is left to your application to manage.
+By default, an Android application has full permissions (read, write, execute, delete) for its **own files only**, which means other applications can't [easily] read your files (which is meant to protect your files from malicious apps).  `logback-android` does not change the permissions of the files it creates/writes. That is left to your application to manage. You could also subclass `FileAppender` (or roll your own) to change your log's file permissions.
 
 *Example:*
 ```xml
