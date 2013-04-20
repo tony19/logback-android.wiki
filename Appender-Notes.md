@@ -3,9 +3,10 @@ You can use the `<lazy>` flag to allow lazy initialization (where the file is no
 
 Use absolute paths to a file destination where your application has write-permissions, such as `/data/data/<packagename>/files/`.
 
-*Example:*
+By default, an Android application has full permissions (read, write, execute, delete) for its **own files only**, which means other applications can't [easily] read your files (which is meant to protect your files from malicious apps).  `logback-android` does not change the permissions of the files it creates/writes. That is left to your application to manage.
 
-```
+*Example:*
+```xml
 <configuration>
   <appender name="FILE" class="ch.qos.logback.core.FileAppender">
     <!-- lazy initialization: don't create the file until 1st write -->
