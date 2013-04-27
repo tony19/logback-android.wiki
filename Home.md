@@ -1,10 +1,13 @@
+[![Release](https://tony19.ci.cloudbees.com/job/logback-android/job/logback-android-RELEASE/badge/icon)](https://tony19.ci.cloudbees.com/job/logback-android/job/logback-android-RELEASE/)
+[![Snapshot](https://tony19.ci.cloudbees.com/job/logback-android/job/logback-android-ANALYZE/badge/icon)](https://tony19.ci.cloudbees.com/job/logback-android/job/logback-android-ANALYZE/)
+
 Overview
 --------
 [`logback-android`][3] brings the power of *logback* to Android. [`logback`][1] is a reliable, generic, fast, and flexible logging library for Java applications.
 
 Runs on Android 2.1 or higher.
 
-The current version is **1.0.8-1**.
+The current version is **1.0.10-1**.
 
 
 Quick Start
@@ -40,7 +43,7 @@ public class MainActivity extends Activity {
 Download
 --------
 
- * [logback-android-1.0.8-1.jar][9]
+ * [logback-android-1.0.10-1.jar][9]
  * [slf4j-api-1.7.5.jar][10]
  
 OR Maven users can simply add these dependencies to `pom.xml`:
@@ -49,12 +52,12 @@ OR Maven users can simply add these dependencies to `pom.xml`:
 <dependency>
   <groupId>com.github.tony19</groupId>
   <artifactId>logback-android-core</artifactId>
-  <version>1.0.8-1</version>
+  <version>1.0.10-1</version>
 </dependency>
 <dependency>
   <groupId>com.github.tony19</groupId>
   <artifactId>logback-android-classic</artifactId>
-  <version>1.0.8-1</version>
+  <version>1.0.10-1</version>
 </dependency>
 <dependency>
   <groupId>org.slf4j</groupId>
@@ -402,7 +405,7 @@ Build
     git clone git://github.com/tony19/logback-android.git
     cd logback-android
     mvn -P debug clean install
-    mvn -f pom-uber.xml package -Dmy.project.version=1.0.8-1-SNAPSHOT
+    mvn -f pom-uber.xml package -Dmy.project.version=1.0.10-1-SNAPSHOT
 
 
 License
@@ -425,8 +428,8 @@ as published by the Free Software Foundation.
  [3]: http://tony19.github.com/logback-android
  [4]: https://github.com/tony19/logback-android/wiki/Changelog
  [5]: http://logback.qos.ch/manual/index.html
- [6]: http://tony19.github.com/logback-android/doc/1.0.8-1/
- [9]: https://bitbucket.org/tony19/logback-android-jar/downloads/logback-android-1.0.8-1.jar
+ [6]: http://tony19.github.com/logback-android/doc/1.0.10-1/
+ [9]: https://bitbucket.org/tony19/logback-android-jar/downloads/logback-android-1.0.10-1.jar
  [10]: http://search.maven.org/remotecontent?filepath=org/slf4j/slf4j-api/1.7.5/slf4j-api-1.7.5.jar
  [11]: https://github.com/tony19/logback-android/wiki/Appender-Notes
  [12]: https://github.com/tony19/logback-android/wiki/FAQ
