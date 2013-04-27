@@ -1,3 +1,7 @@
+### 1.0.10-1
+_26-APR-2013_
+ * Sync with Logback 1.0.10
+
 ### 1.0.8-1
 _06-APR-2013_
  * Sync with Logback 1.0.8
