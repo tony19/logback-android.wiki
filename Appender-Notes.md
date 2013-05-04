@@ -5,7 +5,7 @@ Use absolute paths to a file destination where your application has write-permis
 
 By default, an Android application has full permissions (read, write, execute, delete) for its **own files only**, which means other applications can't [easily] read your files (which is meant to protect your files from malicious apps).  `logback-android` does not change the permissions of the files it creates/writes. That is left to your application to manage. You could also subclass `FileAppender` (or roll your own) to change your log's file permissions.
 
-*Example:*
+*Example: Single file*
 ```xml
 <configuration>
   <appender name="FILE" class="ch.qos.logback.core.FileAppender">
@@ -14,8 +14,41 @@ By default, an Android application has full permissions (read, write, execute, d
     
     <file>/data/data/com.example/files/log.txt</file>
     <encoder>
+      <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{35} - %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <root level="DEBUG">
+    <appender-ref ref="FILE" />
+  </root>
+</configuration>
+```
+
+For rolling files, the file is rolled *upon a log event past the rollover period* (not automatically on time). This means that if no log events occur after 23 hours 59 minutes for a daily rollover period, the log file is *not* rolled over.
+
+The `<fileNamePattern>` must be an absolute path to a writeable location (also true for `<file>` element). They don't have to be the same location (but typically is).
+
+
+*Example: Rolling file with a daily rollover*
+
+```xml
+<configuration>
+  <property name="LOG_DIR" value="/sdcard/logback" />
+
+  <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <!-- active log file -->
+    <file>${LOG_DIR}/log.txt</file>
+    <encoder>
       <pattern>%logger{35} - %msg%n</pattern>
     </encoder>
+
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <!-- daily rollover period -->
+      <fileNamePattern>${LOG_DIR}/log.%d.txt</fileNamePattern>
+
+      <!-- keep 7 days' worth of history -->
+      <maxHistory>7</maxHistory>
+    </rollingPolicy>
   </appender>
 
   <root level="DEBUG">
