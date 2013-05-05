@@ -8,8 +8,10 @@ Most (if not all) core features from `logback` are carried over; but the followi
  * Janino configuration  (conditionals in XML, etc.)
  * JMS, JMX, JNDI, and Servlets
 
+The multiple-resource warning (when multiple resources are found on the classpath) is removed in `logback-android` to improve initialization performance and reduce the jar size.
+
 #### Why would I use `logback-android` when I can use `os.android.Log`?
-`logback-android` includes the same features as `os.android.Log` via `LogcatAppender`, but can do much more.
+`logback-android` includes the same features as `os.android.Log` via `LogcatAppender`, but can do much more. For instance, `logback-android` supports several different types of log destination, including files and sockets, that can be configured by an external XML file after deployment.
 
 #### Why isn't `logback-android` printing any messages at initialization even when I've intentionally added syntax errors?
 It sounds like `logback-android` can't see your file. To troubleshoot the problem, turn on debugging by setting the debug flag in:
