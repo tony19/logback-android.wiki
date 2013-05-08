@@ -13,6 +13,23 @@ The classpath-multiplicity warning (seen when multiple resources for the request
 #### Why would I use `logback-android` when I can use `os.android.Log`?
 `logback-android` includes the same features as `os.android.Log` via `LogcatAppender`, but can do much more. For instance, `logback-android` supports several different types of log destination, including files and sockets, that can be configured by an external XML file after deployment.
 
+#### What is the versioning scheme in `logback-android`?
+
+    x.x.x-N
+
+where `x.x.x` is the version of `logback` proper from which this version of `logback-android` is based; and `N` is an integer, starting from 1 and incremented with each release.
+
+For example, `logback-android-1.0.6-1` and `logback-android-1.0.6-2` are based on `logback-1.0.6`.
+
+#### Why isn't `logback-android` at the same version level as `logback`?
+I try to keep them in sync as much as possible, but schedules can slip (sorry).
+
+#### How do I contribute?
+Feel free to submit a [pull request](https://help.github.com/articles/using-pull-requests).
+
+#### Where do I report issues? JIRA or GitHub?
+I prefer [JIRA](https://tony19.atlassian.net/browse/LBANDROID), but you can use either for now. I'll probably migrate completely to JIRA at some point.
+
 #### Why isn't `logback-android` printing any messages at initialization even when I've intentionally added syntax errors?
 It sounds like `logback-android` can't see your file. To troubleshoot the problem, turn on debugging by setting the debug flag in:
 
