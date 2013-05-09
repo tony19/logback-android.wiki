@@ -30,6 +30,25 @@ Feel free to submit a [pull request](https://help.github.com/articles/using-pull
 #### Where do I report issues? JIRA or GitHub?
 I prefer [JIRA](https://tony19.atlassian.net/browse/LBANDROID), but you can use either for now. I'll probably migrate completely to JIRA at some point.
 
+#### How do I troubleshoot my configuration XML?
+You can enable debugging messages during the configuration phase, which prints to `stdout` (tagged with `System.out` in logcat), using one of the following methods.
+
+Turn on the `debug` attribute:
+
+```xml
+<configuration debug='true'>
+  ...
+</configuration>
+```
+
+OR from an Android shell, set the `logback.debug` property:
+
+```bash
+$ setprop logback.debug true
+```
+
+*Note:* The latter method enables debugging for all applications on your device that are using `logback-android`, which might be too noisy.
+
 #### Why isn't `logback-android` printing any messages at initialization even when I've intentionally added syntax errors?
 It sounds like `logback-android` can't see your file. To troubleshoot the problem, turn on debugging by setting the debug flag in:
 
@@ -46,6 +65,11 @@ The XML file at `assets/logback.xml` is read on the first call to `org.slf4j.Log
 #### Why do I get `NetworkOnMainThreadException` when I use `SocketAppender` or `SyslogAppender`?
 
 This [exception](http://developer.android.com/reference/android/os/NetworkOnMainThreadException.html) indicates that these network-dependent appenders were invoked from the main thread (e.g., by logging statements) while your Android application has [_Strict Mode_](http://developer.android.com/reference/android/os/StrictMode.html) enabled. You can work around this by using these appenders via the [`AsyncAppender`](http://logback.qos.ch/manual/appenders.html#AsyncAppender), which calls the appenders asynchronously thereby avoiding the exception.
+
+#### Why isn't `RollingFileAppender` rolling over my files?
+Verify both `<fileNamePattern>` and `<file>` are *absolute paths* to writeable locations. A common mistake is to use just a filename in `<fileNamePattern>`, incorrectly assuming that the file is written to the same directory as the path specified by `<file>`.
+
+You can also [turn on debugging](#how-do-i-troubleshoot-my-configuration-xml) to see what's going on.
 
 #### Why doesn't `logback-android` pick up the changes I just made to `logback.xml` even after I restarted my app? Is auto-config broken?
 
