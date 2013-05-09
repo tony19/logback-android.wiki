@@ -47,16 +47,10 @@ OR from an Android shell, set the `logback.debug` property:
 $ setprop logback.debug true
 ```
 
-*Note:* The latter method enables debugging for all applications on your device that are using `logback-android`, which might be too noisy.
+*Note:* The latter method enables debugging for all applications on your device that are using `logback-android`, which might be too noisy if they're simultaneously active.
 
 #### Why isn't `logback-android` printing any messages at initialization even when I've intentionally added syntax errors?
-It sounds like `logback-android` can't see your file. To troubleshoot the problem, turn on debugging by setting the debug flag in:
-
-    <configuration debug='true'>
-      ...
-    </configuration>
-
-This flag causes configuration logs to show in real-time.
+It sounds like `logback-android` can't see your file. To troubleshoot the problem, you can [turn on debugging](https://github.com/tony19/logback-android/wiki/FAQ#how-do-i-troubleshoot-my-configuration-xml).
 
 #### When does `logback.xml` actually get read from my application?
 
