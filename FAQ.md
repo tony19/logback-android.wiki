@@ -69,7 +69,7 @@ This [exception](http://developer.android.com/reference/android/os/NetworkOnMain
 #### Why isn't `RollingFileAppender` rolling over my files?
 Verify both `<fileNamePattern>` and `<file>` are *absolute paths* to writeable locations. A common mistake is to use just a filename in `<fileNamePattern>`, incorrectly assuming that the file is written to the same directory as the path specified by `<file>`.
 
-You can also [turn on debugging](#how-do-i-troubleshoot-my-configuration-xml) to see what's going on.
+You can also [turn on debugging](https://github.com/tony19/logback-android/wiki/FAQ#how-do-i-troubleshoot-my-configuration-xml) to see what's going on.
 
 #### Why doesn't `logback-android` pick up the changes I just made to `logback.xml` even after I restarted my app? Is auto-config broken?
 
