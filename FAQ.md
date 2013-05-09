@@ -8,7 +8,7 @@ Most (if not all) core features from `logback` are carried over; but the followi
  * Janino configuration  (conditionals in XML, etc.)
  * JMS, JMX, JNDI, and Servlets
 
-The classpath-multiplicity warning (seen when multiple resources for the requested class exist on the classpath) is removed in `logback-android` to improve initialization performance and reduce the jar size.
+Other miscellaneous features may be disabled in `logback-android` (such as the classpath-multiplicity warning at initialization).
 
 #### Why would I use `logback-android` when I can use `os.android.Log`?
 `logback-android` includes the same features as `os.android.Log` via `LogcatAppender`, but can do much more. For instance, `logback-android` supports several different types of log destination, including files and sockets, that can be configured by an external XML file after deployment.
@@ -25,7 +25,7 @@ For example, `logback-android-1.0.6-1` and `logback-android-1.0.6-2` are based o
 I try to keep them in sync as much as possible, but schedules can slip (sorry).
 
 #### How do I contribute?
-Feel free to submit a [pull request](https://help.github.com/articles/using-pull-requests).
+Feel free to submit a [pull request](https://help.github.com/articles/using-pull-requests). Or attach a patch to an enhancement request in [JIRA](https://tony19.atlassian.net/browse/LBANDROID).
 
 #### Where do I report issues? JIRA or GitHub?
 I prefer [JIRA](https://tony19.atlassian.net/browse/LBANDROID), but you can use either for now. I'll probably migrate completely to JIRA at some point.
@@ -47,7 +47,7 @@ The XML file at `assets/logback.xml` is read on the first call to `org.slf4j.Log
 
 This [exception](http://developer.android.com/reference/android/os/NetworkOnMainThreadException.html) indicates that these network-dependent appenders were invoked from the main thread (e.g., by logging statements) while your Android application has [_Strict Mode_](http://developer.android.com/reference/android/os/StrictMode.html) enabled. You can work around this by using these appenders via the [`AsyncAppender`](http://logback.qos.ch/manual/appenders.html#AsyncAppender), which calls the appenders asynchronously thereby avoiding the exception.
 
-#### Why doesn't logback-android pick up the changes I just made to `logback.xml` even after I restarted my app? Is auto-config broken?
+#### Why doesn't `logback-android` pick up the changes I just made to `logback.xml` even after I restarted my app? Is auto-config broken?
 
 Auto-configuration occurs only once at initialization when the first logger in your application is instantiated. Android doesn't necessarily end the application when it disappears from view. In order to restart the app (and thus reload the auto-config), you must first kill the app. You can use a TaskManager app or `adb` (the `kill` command).
 
