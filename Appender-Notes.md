@@ -26,8 +26,9 @@ By default, an Android application has full permissions (read, write, execute, d
 
 For rolling files, the file is rolled *upon a log event past the rollover period* (not automatically on time). This means that if no log events occur after 23 hours 59 minutes for a daily rollover period, the log file is *not* rolled over.
 
-The `<fileNamePattern>` must be an absolute path to a writeable location (also true for `<file>` element). They don't have to be the same location (but typically is).
+The `<fileNamePattern>` must be an absolute path to a writeable location (also true for `<file>` element). They don't have to be the same location (but typically are).
 
+If an exception occurs during the rollover (e.g., the file could not be renamed), loggers will continue to write into the active log file, and the error is silently discarded. To troubleshoot these kinds of rollover problems, [turn on debugging](https://github.com/tony19/logback-android/wiki/FAQ#how-do-i-troubleshoot-my-configuration-xml) to show the rollover action as well as any resulting exceptions.
 
 *Example: Rolling file with a daily rollover*
 
