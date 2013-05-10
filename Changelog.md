@@ -1,6 +1,6 @@
 ### 1.0.10-2
 _10-MAY-2013_
- * **[FIX]** Fix a resource leak ([Issue #46](https://github.com/tony19/logback-android/issues/46))
+ * **[FIX]** Close `assets/logback.xml` after configuration complete ([Issue #46](https://github.com/tony19/logback-android/issues/46))
  * Remove `"SYSOUT"` (alias for `OnConsoleStatusListener`) from `logback.statusListener` system property, since it could already be accessed in other [simpler] [ways](https://github.com/tony19/logback-android/wiki/FAQ#how-do-i-troubleshoot-my-configuration-xml).
 
 ### 1.0.10-1
