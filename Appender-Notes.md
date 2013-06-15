@@ -30,6 +30,8 @@ The `<fileNamePattern>` must be an absolute path to a writeable location (also t
 
 If an exception occurs during the rollover (e.g., the file could not be renamed), loggers will continue to write into the active log file, and the error is silently discarded. To troubleshoot these kinds of rollover problems, [turn on debugging](https://github.com/tony19/logback-android/wiki/FAQ#how-do-i-troubleshoot-my-configuration-xml) to show the rollover action as well as any resulting exceptions.
 
+#### Configuration in XML
+
 *Example: Rolling file with a daily rollover*
 
 ```xml
@@ -52,10 +54,59 @@ If an exception occurs during the rollover (e.g., the file could not be renamed)
     </rollingPolicy>
   </appender>
 
-  <root level="DEBUG">
+  <root level="TRACE">
     <appender-ref ref="FILE" />
   </root>
 </configuration>
+```
+
+#### Configuration in Code
+
+*Example: Rolling file with a daily rollover*
+
+```java
+private void configureLogbackDirectly() {
+    // reset the default context (which may already have been initialized)
+    // since we want to reconfigure it
+    LoggerContext context = (LoggerContext) LoggerFactory.getILoggerFactory();
+    context.reset();
+
+    final String LOG_DIR = "/sdcard/logback";
+
+    RollingFileAppender<ILoggingEvent> rollingFileAppender = new RollingFileAppender<ILoggingEvent>();
+    rollingFileAppender.setAppend(true);
+    rollingFileAppender.setContext(context);
+
+    // OPTIONAL: Set an active log file (separate from the rollover files).
+    // If rollingPolicy.fileNamePattern already set, you don't need this.
+    rollingFileAppender.setFile(LOG_DIR + "/log.txt");
+
+    TimeBasedRollingPolicy<ILoggingEvent> rollingPolicy = new TimeBasedRollingPolicy<ILoggingEvent>();
+    rollingPolicy.setFileNamePattern(LOG_DIR + "/log.%d.txt");
+    rollingPolicy.setMaxHistory(7);
+    rollingPolicy.setParent(rollingFileAppender);  // parent and context required!
+    rollingPolicy.setContext(context);
+    rollingPolicy.start();
+
+    rollingFileAppender.setRollingPolicy(rollingPolicy);
+
+    PatternLayoutEncoder encoder = new PatternLayoutEncoder();
+    encoder.setPattern("%logger{35} - %msg%n");
+    encoder.setContext(context);
+    encoder.start();
+
+    rollingFileAppender.setEncoder(encoder);
+    rollingFileAppender.start();
+
+    // add the newly created appenders to the root logger;
+    // qualify Logger to disambiguate from org.slf4j.Logger
+    ch.qos.logback.classic.Logger root = (ch.qos.logback.classic.Logger) LoggerFactory.getLogger(Logger.ROOT_LOGGER_NAME);
+    root.setLevel(Level.TRACE);
+    root.addAppender(rollingFileAppender);
+
+    // print any status messages (warnings, etc) encountered in logback config
+    StatusPrinter.print(context);
+}
 ```
 
 ***
