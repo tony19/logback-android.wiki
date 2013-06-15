@@ -53,6 +53,16 @@ $ setprop logback.debug true
 
 *Note:* The latter method enables debugging for all applications on your device that are using `logback-android`, which might be too noisy if they're simultaneously active.
 
+For code-based configuration, you can print the internal status messages with `StatusPrinter`. You'd want to avoid this if you're already watching the status messages in real-time with the `debug` flag mentioned above. Doing both could produce confusing output as status messages would print twice (once in real-time, and again on your call to `StatusPrinter`).
+
+```java
+configureLogbackDirectly();
+
+// print the status messages collected during configuration
+LoggerContext lc = (LoggerContext) LoggerFactory.getILoggerFactory();
+StatusPrinter.print(lc);
+```
+
 #### Why isn't `logback-android` printing any messages at initialization even when I've intentionally added syntax errors?
 It sounds like `logback-android` can't see your file. To troubleshoot the problem, you can [turn on debugging](https://github.com/tony19/logback-android/wiki/FAQ#how-do-i-troubleshoot-my-configuration-xml).
 
