@@ -199,7 +199,7 @@ public class EmailActivity extends Activity {
 
 This appender requires the [`INTERNET`](http://developer.android.com/reference/android/Manifest.permission.html#INTERNET) permission.
 
-Configuration can fail with the [`NetworkOnMainThreadException`](http://developer.android.com/reference/android/os/NetworkOnMainThreadException.html) if using these appenders to log messages from the main thread. To avoid this, use the `AsyncAppender` with these appenders, and set the `<lazy>` flag to not open the socket until the first write.
+Configuration can fail with the [`NetworkOnMainThreadException`](http://developer.android.com/reference/android/os/NetworkOnMainThreadException.html) if using these appenders to log messages from the main thread. To avoid this, use the `AsyncAppender` with these appenders, and set the `<lazy>` flag to not open the socket until the first write. **Also be sure to [stop the context](http://logback.qos.ch/manual/configuration.html#stopContext) in `Activity#onDestroy()` as noted [below](https://github.com/tony19/logback-android/wiki/#asyncappender).**
 
 *Example:*
 
@@ -250,4 +250,18 @@ The DB URL must point to a file that already exists; the file is not created aut
     <appender-ref ref="DB" />
   </root>
 </configuration>
+```
+
+***
+### [`AsyncAppender`](http://logback.qos.ch/manual/appenders.html#AsyncAppender)
+To properly shutdown the `AsyncAppender` (to reclaim the worker thread and flush the logging events), make sure to [stop the logger context](http://logback.qos.ch/manual/configuration.html#stopContext) in [`Activity#onDestroy()`](http://developer.android.com/reference/android/app/Activity.html#onDestroy()).
+
+```java
+protected void onDestroy() {
+    super.onDestroy();
+
+    // assume SLF4J is bound to logback-classic in the current environment
+    LoggerContext loggerContext = (LoggerContext) LoggerFactory.getILoggerFactory();
+    loggerContext.stop();
+}
 ```
