@@ -1,7 +1,8 @@
 * [logback-android Javadoc][6]
 * [logback manual][5]
 * [Appender Notes][11]
-  * [`FileAppender`, `RollingFileAppender`][13]
+  * [`FileAppender`][13]
+  * [`RollingFileAppender`][13]
   * [`SMTPAppender`][14]
   * [`SocketAppender`, `SyslogAppender`][15]
   * [`DBAppender`][16]
@@ -19,3 +20,4 @@
  [15]: https://github.com/tony19/logback-android/wiki/Appender-Notes#socketappender-syslogappender
  [16]: https://github.com/tony19/logback-android/wiki/Appender-Notes#dbappender
  [17]: https://github.com/tony19/logback-android/wiki/#license
+ [18]: https://github.com/tony19/logback-android/wiki/Appender-Notes#asyncappender
