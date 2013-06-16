@@ -6,6 +6,7 @@
   * [`SMTPAppender`][14]
   * [`SocketAppender`, `SyslogAppender`][15]
   * [`DBAppender`][16]
+  * [`AsyncAppender`][18]
 * [Changelog][4]
 * [License][17]
 * [FAQ][12]
