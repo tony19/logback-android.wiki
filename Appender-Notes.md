@@ -199,7 +199,7 @@ public class EmailActivity extends Activity {
 
 This appender requires the [`INTERNET`](http://developer.android.com/reference/android/Manifest.permission.html#INTERNET) permission.
 
-Configuration can fail with the [`NetworkOnMainThreadException`](http://developer.android.com/reference/android/os/NetworkOnMainThreadException.html) if using these appenders to log messages from the main thread. To avoid this, use the `AsyncAppender` with these appenders, and set the `<lazy>` flag to not open the socket until the first write. **Also be sure to [stop the context](http://logback.qos.ch/manual/configuration.html#stopContext) in `Activity#onDestroy()` as noted [below](https://github.com/tony19/logback-android/wiki/#asyncappender).**
+Configuration can fail with the [`NetworkOnMainThreadException`](http://developer.android.com/reference/android/os/NetworkOnMainThreadException.html) if using these appenders to log messages from the main thread. To avoid this, use the `AsyncAppender` with these appenders, and set the `<lazy>` flag to not open the socket until the first write. **Also be sure to [stop the context](http://logback.qos.ch/manual/configuration.html#stopContext) in `Activity#onDestroy()` as noted [below](https://github.com/tony19/logback-android/wiki/Appender-Notes#asyncappender).**
 
 *Example:*
 
