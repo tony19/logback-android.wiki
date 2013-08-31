@@ -254,7 +254,7 @@ The DB URL must point to a file that already exists; the file is not created aut
 
 ***
 ### [`AsyncAppender`](http://logback.qos.ch/manual/appenders.html#AsyncAppender)
-To properly shutdown the `AsyncAppender` (to reclaim the worker thread and flush the logging events), make sure to [stop the logger context](http://logback.qos.ch/manual/configuration.html#stopContext) in [`Activity#onDestroy()`](http://developer.android.com/reference/android/app/Activity.html#onDestroy()).
+To properly shutdown the `AsyncAppender` (to reclaim the worker thread and flush the logging events), make sure to [stop the logger context](http://logback.qos.ch/manual/configuration.html#stopContext) in [`Activity#onDestroy()`](http://developer.android.com/reference/android/app/Activity.html#onDestroy(\)).
 
 ```java
 protected void onDestroy() {
