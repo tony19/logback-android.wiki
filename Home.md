@@ -1,6 +1,3 @@
-[![Release](https://tony19.ci.cloudbees.com/job/logback-android/job/logback-android-RELEASE/badge/icon)](https://tony19.ci.cloudbees.com/job/logback-android/job/logback-android-RELEASE/)
-[![Snapshot](https://tony19.ci.cloudbees.com/job/logback-android/job/logback-android-ANALYZE/badge/icon)](https://tony19.ci.cloudbees.com/job/logback-android/job/logback-android-ANALYZE/)
-
 Overview
 --------
 [`logback-android`][3] brings the power of *logback* to Android. [`logback`][1] is a reliable, generic, fast, and flexible logging library for Java applications.
