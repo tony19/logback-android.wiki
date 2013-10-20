@@ -1,7 +1,3 @@
-#### Why are the build statuses showing as "Unstable"?
-
-The implementation of a few unit tests are unfortunately time-sensitive, which pose a problem on the relatively slow Jenkins nodes at [CloudBees](https://tony19.ci.cloudbees.com/job/logback-android/). I plan on fixing that in the near future. Please rest assured that the unit tests do pass (as you can verify yourself); and these test failures can be safely ignored for now.
-
 #### What's the difference between `logback` and `logback-android`?
 `logback-android` and `logback` are fundamentally the same, except `logback` proper uses language classes that are not available to Android; and thus those are either rewritten or ommitted. Plus, `logback-android` has features that are specific to Android (e.g., `LogcatAppender`).
 
