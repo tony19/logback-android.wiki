@@ -1,16 +1,23 @@
+<h1><a href="http://tony19.github.com/logback-android/"><img src="https://github.com/tony19/logback-android/raw/gh-pages/img/lblogo-72x72.png" width="64" height="64" hspace="4" vspace="4" valign="middle"/></a> logback-android <a href='https://tony19.ci.cloudbees.com/job/logback-android/job/logback-android-SNAPSHOT/'><img src='https://tony19.ci.cloudbees.com/buildStatus/icon?job=logback-android/logback-android-SNAPSHOT'></a></h1>
+<sup>v1.0.10-2</sup>
+
 Overview
 --------
-[`logback-android`][3] brings the power of *logback* to Android. [`logback`][1] is a reliable, generic, fast, and flexible logging library for Java applications.
+[`logback-android`][3] brings the power of [`logback`][1] to Android. This library provides a highly configurable logging framework for Android apps, supporting multiple log destinations simultaneously:
+
+ * files
+ * SQLite databases
+ * logcat
+ * sockets
+ * syslog
+ * email
 
 Runs on Android 2.1 or higher.
-
-The current version is **1.0.10-2**.
-
 
 Quick Start
 -----------
 1. Add [`logback-android`][9] and [`slf4j-api`][10] to your project class path.
-2. Configure `logback-android` using an [XML file](https://github.com/tony19/logback-android/wiki#configuration-via-xml) or [in-code statements](https://github.com/tony19/logback-android/wiki#configuration-in-code). Otherwise, logging is silently disabled.
+2. Configure `logback-android` using either [`${project-root}/assets/logback.xml`](#configuration-via-xml) or [in-code statements](#configuration-in-code). Otherwise, logging is silently disabled.
 3. Use `slf4j-api` in your application to write logging statements as shown in the example below.
 
 *Example:*
@@ -29,20 +36,21 @@ public class MainActivity extends Activity {
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     setContentView(R.layout.activity_main);
-    
+
     // SLF4J
-    Logger LOG = LoggerFactory.getLogger(MainActivity.class);
-    LOG.info("hello world");
+    Logger log = LoggerFactory.getLogger(MainActivity.class);
+    log.info("hello world");
   }
 }
 ```
+
 
 Download
 --------
 
  * [logback-android-1.0.10-2.jar][9]
  * [slf4j-api-1.7.5.jar][10]
- 
+
 OR Maven users can simply add these dependencies to `pom.xml`:
 
 ```xml
@@ -64,6 +72,18 @@ OR Maven users can simply add these dependencies to `pom.xml`:
 ```
 
 
+Contents
+--------
+ * [Configuration via XML](#configuration-via-xml)
+  * [AndroidManifest.xml](#androidmanifestxml)
+  * [Initialization search path](#initialization-search-path)
+ * [Configuration in code](#configuration-in-code)
+ * [ProGuard](#proguard)
+ * [Other Documentation](#other-documentation)
+ * [Build](#build)
+
+
+
 Configuration via XML
 ---------------------
 
@@ -78,9 +98,9 @@ Configuration via XML
     <file>/data/data/com.example/files/log/foo.log</file>
     <encoder>
       <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
-    </encoder>  
+    </encoder>
   </appender>
-  
+
   <!-- Write INFO (and higher-level) messages to the log file -->
   <root level="INFO">
     <appender-ref ref="file" />
@@ -108,12 +128,12 @@ Configuration via XML
       <onMatch>ACCEPT</onMatch>
       <onMismatch>DENY</onMismatch>
     </filter>
-    
+
     <file>${LOG_DIR}/trace.log</file>
-    
+
     <encoder>
       <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
-    </encoder>  
+    </encoder>
   </appender>
 
   <!-- Create a file appender for DEBUG-level messages -->
@@ -123,9 +143,9 @@ Configuration via XML
       <onMatch>ACCEPT</onMatch>
       <onMismatch>DENY</onMismatch>
     </filter>
-    
+
     <file>${LOG_DIR}/debug.log</file>
-    
+
     <encoder>
       <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
     </encoder>
@@ -135,11 +155,11 @@ Configuration via XML
   <logger name="com.example.A" level="TRACE">
     <appender-ref ref="TraceLog" />
   </logger>
-  
+
   <!-- Write DEBUG messages from class B to its own log -->
   <logger name="com.example.B" level="DEBUG">
     <appender-ref ref="DebugLog" />
-  </logger> 
+  </logger>
 
   <!-- Write INFO (and higher-level) messages to logcat -->
   <root level="INFO">
@@ -240,7 +260,7 @@ Configuration in Code
 
 If you prefer code-based configuration instead of the XML method above, you can use the `logback` classes directly to initialize `logback-android` as shown in the following examples. Note the direct usage of `logback` classes removes the advantage of the facade provided by SLF4J.
 
-*Example: Uses `BasicLogcatConfigurator`*
+*Example: Uses `BasicLogcatConfigurator` to redirect to logcat*
 
 ```java
 package com.example;
@@ -400,6 +420,7 @@ private void configureLogbackByString() {
 }
 ```
 
+
 ProGuard
 --------
 When optimizing your application with [ProGuard](http://developer.android.com/tools/help/proguard.html), include the following rules to prevent `logback-android` and SLF4J calls from being removed (unless that's desired):
@@ -416,6 +437,7 @@ If you don't use the mailing features of `logback` (i.e., the `SMTPAppender`), y
 -dontwarn ch.qos.logback.core.net.*
 ```
 
+
 Other Documentation
 -------------------
 * [logback-android Javadoc][6]
@@ -428,7 +450,7 @@ Other Documentation
 * [Changelog][4]
 * [FAQ][12]
 
-For help with using **logback-android**, ask the mailing list: [logback-user@qos.ch](mailto:logback-user@qos.ch).
+For help with using **logback-android**, ask the [Logback User mailing list](http://logback.qos.ch/mailinglist.html).
 
 
 Build
@@ -439,24 +461,7 @@ Build
     cd logback-android
     ./makejar.sh
 
-The jar would be in: `target/logback-android-<version>.jar`
-
-
-License
--------
-logback-android: the reliable, generic, fast and flexible logging framework
-for Android.
-
-**Copyright &copy; 1999-2013, QOS.ch.** All rights reserved. 
-
-This program and the accompanying materials are dual-licensed under
-either the terms of the [Eclipse Public License v1.0][18] as published by
-the Eclipse Foundation
- 
-  *or (per the licensee's choosing)*
- 
-under the terms of the [GNU Lesser General Public License version 2.1][19]
-as published by the Free Software Foundation.
+The jar would be in: `./target/logback-android-<version>.jar`
 
  [1]: http://logback.qos.ch
  [3]: http://tony19.github.com/logback-android
@@ -472,5 +477,4 @@ as published by the Free Software Foundation.
  [15]: https://github.com/tony19/logback-android/wiki/Appender-Notes#socketappender-syslogappender
  [16]: https://github.com/tony19/logback-android/wiki/Appender-Notes#socketappender-syslogappender
  [17]: https://github.com/tony19/logback-android/wiki/Appender-Notes#dbappender
- [18]: http://www.eclipse.org/legal/epl-v10.html
- [19]: http://www.gnu.org/licenses/lgpl-2.1.html
+ [![Bitdeli Badge](https://d2weczhvl823v0.cloudfront.net/tony19/logback-android/trend.png)](https://bitdeli.com/free "Bitdeli Badge")
