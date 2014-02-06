@@ -1,3 +1,22 @@
+### 1.1.1-1
+_05-FEB-2014_
+ * **[FIX]** Fix error when using `FileAppender` with lazy initialization flag ([LBANDROID-17](https://tony19.atlassian.net/browse/LBANDROID-17))
+ * **[FIX]** Prevent exception stack trace from showing in tag ([Issue #34](https://github.com/tony19/logback-android/issues/34))
+ * **[NEW]** Add new Android-specific variables for logback.xml ([LBANDROID-16](https://tony19.atlassian.net/browse/LBANDROID-16))
+  * `PACKAGE_NAME`
+  * `VERSION_CODE`
+  * `VERSION_NAME`
+ * **[NEW]** Add `SQLiteAppender`. Remove `DBAppender` ([Issue #50](https://github.com/tony19/logback-android/issues/50))
+ * Deprecate `ConsoleAppender` and associated classes
+ * Deprecate `java.util.logging` helpers
+ * Deprecate `BasicConfigurator` in favor of `BasicLogcatConfigurator`
+ * Remove several unused or non-Android-supported classes
+ * Sync with Logback 1.1.1
+ * Sync with Logback 1.1.0
+ * Sync with Logback 1.0.13
+ * Sync with Logback 1.0.12
+ * Sync with Logback 1.0.11
+
 ### 1.0.10-2
 _10-MAY-2013_
  * **[FIX]** Close `assets/logback.xml` after configuration complete ([Issue #46](https://github.com/tony19/logback-android/issues/46))
