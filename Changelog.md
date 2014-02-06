@@ -7,7 +7,7 @@ _05-FEB-2014_
   * `VERSION_CODE`
   * `VERSION_NAME`
  * **[NEW]** Add `SQLiteAppender`. Remove `DBAppender` ([Issue #50](https://github.com/tony19/logback-android/issues/50))
- * Deprecate `ConsoleAppender` and associated classes
+ * Deprecate `ConsoleAppender` (and associated classes) in favor of `LogcatAppender`
  * Deprecate `java.util.logging` helpers
  * Deprecate `BasicConfigurator` in favor of `BasicLogcatConfigurator`
  * Remove several unused or non-Android-supported classes
