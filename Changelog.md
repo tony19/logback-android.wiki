@@ -1,3 +1,7 @@
+### 1.1.1-2
+_28-FEB-2014_
+ * **[FIX]** Fix incompatibility with Android 2.1 ([Issue #63](https://github.com/tony19/logback-android/issues/63))
+
 ### 1.1.1-1
 _05-FEB-2014_
  * **[FIX]** Fix error when using `FileAppender` with lazy initialization flag ([LBANDROID-17](https://tony19.atlassian.net/browse/LBANDROID-17))
