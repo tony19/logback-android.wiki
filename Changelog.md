@@ -1,6 +1,6 @@
 ### 1.1.1-2
 _28-FEB-2014_
- * **[FIX]** Fix incompatibility with Android 2.1 ([Issue #63](https://github.com/tony19/logback-android/issues/63))
+ * **[FIX]** Fix incompatibility with Android 2.1 ([Issue #61](https://github.com/tony19/logback-android/issues/61))
 
 ### 1.1.1-1
 _05-FEB-2014_
