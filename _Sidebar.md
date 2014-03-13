@@ -16,9 +16,9 @@
  [6]: http://tony19.github.com/logback-android/doc/1.0.10-2/
  [11]: https://github.com/tony19/logback-android/wiki/Appender-Notes
  [12]: https://github.com/tony19/logback-android/wiki/FAQ
- [13]: https://github.com/tony19/logback-android/wiki/Appender-Notes#fileappender-rollingfileappender
- [14]: https://github.com/tony19/logback-android/wiki/Appender-Notes#smtpappender
- [15]: https://github.com/tony19/logback-android/wiki/Appender-Notes#socketappender-syslogappender
- [16]: https://github.com/tony19/logback-android/wiki/Appender-Notes#dbappender
- [17]: https://github.com/tony19/logback-android/wiki/#license
- [18]: https://github.com/tony19/logback-android/wiki/Appender-Notes#asyncappender
+ [13]: https://github.com/tony19/logback-android/wiki/Appender-Notes#wiki-fileappender-rollingfileappender
+ [14]: https://github.com/tony19/logback-android/wiki/Appender-Notes#wiki-smtpappender
+ [15]: https://github.com/tony19/logback-android/wiki/Appender-Notes#wiki-socketappender-syslogappender
+ [16]: https://github.com/tony19/logback-android/wiki/Appender-Notes#wiki-dbappender
+ [17]: https://github.com/tony19/logback-android/wiki/#wiki-license
+ [18]: https://github.com/tony19/logback-android/wiki/Appender-Notes#wiki-asyncappender
