@@ -1,3 +1,9 @@
+### 1.1.1-3
+_10-JUL-2014_
+ * **[FIX]** Fix error when child config has enclosing tag  ([Issue #66](https://github.com/tony19/logback-android/issues/66))
+ * **[FIX]** Fix ProGuard warnings about javax.xml.stream ([LBANDROID-19](https://tony19.atlassian.net/browse/LBANDROID-19))
+
+
 ### 1.1.1-2
 _28-FEB-2014_
  * **[FIX]** Fix incompatibility with Android 2.1 ([Issue #61](https://github.com/tony19/logback-android/issues/61))
