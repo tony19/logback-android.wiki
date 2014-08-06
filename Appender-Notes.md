@@ -227,23 +227,13 @@ Configuration can fail with the [`NetworkOnMainThreadException`](http://develope
 ```
 
 ***
-### [`DBAppender`](http://logback.qos.ch/manual/appenders.html#DBAppender)
-To use the SQLite appender, include the [SQLite JDBC library](https://bitbucket.org/xerial/sqlite-jdbc) in your application's class path.
-
-The DB URL must point to a file that already exists; the file is not created automatically. If the file does not exist, an error is logged on write.
+### `SQLiteAppender`
 
 *Example:*
 
 ```xml
 <configuration>
-  <!-- db file must exist already! -->
-  <property name="DB_FILE" value="/data/data/com.example/files/logback.db"/>
-
-  <appender name="DB" class="ch.qos.logback.classic.db.DBAppender">
-    <connectionSource class="ch.qos.logback.core.db.DriverManagerConnectionSource">
-      <driverClass>org.sqlite.JDBC</driverClass>
-      <url>jdbc:sqlite:${DB_FILE}</url>
-    </connectionSource>
+  <appender name="DB" class="ch.qos.logback.classic.android.SQLiteAppender">
   </appender>
   
   <root level="DEBUG" >
