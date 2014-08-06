@@ -5,7 +5,7 @@
   * [`RollingFileAppender`][13]
   * [`SMTPAppender`][14]
   * [`SocketAppender`, `SyslogAppender`][15]
-  * [`DBAppender`][16]
+  * [`SQLiteAppender`][16]
   * [`AsyncAppender`][18]
 * [Changelog][4]
 * [License][17]
@@ -19,6 +19,6 @@
  [13]: https://github.com/tony19/logback-android/wiki/Appender-Notes#wiki-fileappender-rollingfileappender
  [14]: https://github.com/tony19/logback-android/wiki/Appender-Notes#wiki-smtpappender
  [15]: https://github.com/tony19/logback-android/wiki/Appender-Notes#wiki-socketappender-syslogappender
- [16]: https://github.com/tony19/logback-android/wiki/Appender-Notes#wiki-dbappender
+ [16]: https://github.com/tony19/logback-android/wiki/Appender-Notes#wiki-sqliteappender
  [17]: https://github.com/tony19/logback-android/blob/master/LICENSE.md
  [18]: https://github.com/tony19/logback-android/wiki/Appender-Notes#wiki-asyncappender
