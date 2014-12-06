@@ -41,15 +41,22 @@ Turn on the `debug` attribute:
 </configuration>
 ```
 
+OR from code:
+
+```java
+LoggerContext context = (LoggerContext) LoggerFactory.getILoggerFactory();
+OnConsoleStatusListener.addNewInstanceToContext(context);
+```
+
 OR from an Android shell, set the `logback.debug` property:
 
 ```bash
 $ setprop logback.debug true
 ```
 
-*Note:* The latter method enables debugging for all applications on your device that are using `logback-android`, which might be too noisy if they're simultaneously active.
+*Note:* The last method enables debugging for all applications on your device that are using `logback-android`, which might be too noisy if they're simultaneously active.
 
-For code-based configuration, you can print the internal status messages with `StatusPrinter`. You'd want to avoid this if you're already watching the status messages in real-time with the `debug` flag mentioned above. Doing both could produce confusing output as status messages would print twice (once in real-time, and again on your call to `StatusPrinter`).
+Alternatively, you can print the internal status messages on-demand with `StatusPrinter`. You'd want to avoid this if you're already watching the status messages in real-time with the `debug` flag mentioned above. Doing both could produce confusing output as status messages would print twice (once in real-time, and again on your call to `StatusPrinter`).
 
 ```java
 configureLogbackDirectly();
