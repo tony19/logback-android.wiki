@@ -1,3 +1,8 @@
+### 1.1.1-4
+_21-JUN-2015_
+ * **[FIX]** Fix `ConcurrentModificationException` when using multidex ([Issue #94](https://github.com/tony19/logback-android/issues/94))
+ * **[NEW]** Improve initial load performance when using absolute paths in `FileAppender` ([Issue #80](https://github.com/tony19/logback-android/issues/80))
+
 ### 1.1.1-3
 _10-JUL-2014_
  * **[FIX]** Fix error when child config has enclosing tag  ([Issue #66](https://github.com/tony19/logback-android/issues/66))
