@@ -3,7 +3,7 @@
 
 Overview
 --------
-[`logback-android`][3] brings the power of [`logback`][1] to Android. This library provides a highly configurable logging framework for Android apps, supporting multiple log destinations simultaneously:
+[`logback-android`][2] brings the power of [`logback`][1] to Android. This library provides a highly configurable logging framework for Android apps, supporting multiple log destinations simultaneously:
 
  * files
  * SQLite databases
@@ -16,7 +16,7 @@ Runs on Android 2.1 or higher.
 
 Quick Start
 -----------
-1. Add [`logback-android`][9] and [`slf4j-api`][10] to your project class path.
+1. Add [`logback-android`][3] and [`slf4j-api`][4] to your project class path.
 2. Configure `logback-android` using either [`$\u007Bproject-root}/assets/logback.xml`](/tony19/logback-android/wiki#configuration-via-xml) or [in-code statements](/tony19/logback-android/wiki#configuration-in-code). Otherwise, logging is silently disabled.
 3. Use `slf4j-api` in your application to write logging statements as shown in the example below.
 
@@ -48,8 +48,8 @@ public class MainActivity extends Activity {
 Download
 --------
 
- * [logback-android-${version}.jar][9]
- * [slf4j-api-${slf4jVersion}.jar][10]
+ * [logback-android-${version}.jar][3]
+ * [slf4j-api-${slf4jVersion}.jar][4]
 
 OR Maven users can simply add these dependencies to `pom.xml`:
 
@@ -83,16 +83,6 @@ Build
 The jar would be in: `./builds/lib/logback-android-${version}.jar`
 
  [1]: http://logback.qos.ch
- [3]: http://tony19.github.com/logback-android
- [4]: https://github.com/tony19/logback-android/wiki/Changelog
- [5]: http://logback.qos.ch/manual/index.html
- [6]: http://tony19.github.com/logback-android/doc/${version}/
- [9]: https://bitbucket.org/tony19/logback-android-jar/downloads/logback-android-${version}.jar
- [10]: http://search.maven.org/remotecontent?filepath=org/slf4j/slf4j-api/${slf4jVersion}/slf4j-api-${slf4jVersion}.jar
- [11]: https://github.com/tony19/logback-android/wiki/Appender-Notes
- [12]: https://github.com/tony19/logback-android/wiki/FAQ
- [13]: https://github.com/tony19/logback-android/wiki/Appender-Notes#fileappender
- [14]: https://github.com/tony19/logback-android/wiki/Appender-Notes#smtpappender
- [15]: https://github.com/tony19/logback-android/wiki/Appender-Notes#socketappender-syslogappender
- [16]: https://github.com/tony19/logback-android/wiki/Appender-Notes#socketappender-syslogappender
- [17]: https://github.com/tony19/logback-android/wiki/Appender-Notes#dbappender
+ [2]: http://tony19.github.com/logback-android
+ [3]: https://bitbucket.org/tony19/logback-android-jar/downloads/logback-android-${version}.jar
+ [4]: http://search.maven.org/remotecontent?filepath=org/slf4j/slf4j-api/${slf4jVersion}/slf4j-api-${slf4jVersion}.jar
