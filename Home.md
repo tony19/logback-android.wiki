@@ -367,29 +367,25 @@ If you don't use the mailing features of `logback` (i.e., the `SMTPAppender`), y
 
 Other Documentation
 -------------------
-* [logback-android Javadoc][6]
-* [logback manual][5]
-* [Appender Notes][11]
-  * [`FileAppender`][13]
-  * [`SMTPAppender`][14]
-  * [`SocketAppender`][15], [`SyslogAppender`][16]
-  * [`DBAppender`][17]
-* [Changelog][4]
-* [FAQ][12]
+* [logback-android Javadoc][3]
+* [logback manual][2]
+* [Appender Notes][4]
+  * [`FileAppender`][6]
+  * [`SMTPAppender`][7]
+  * [`SocketAppender`][8], [`SyslogAppender`][9]
+  * [`DBAppender`][10]
+* [Changelog][1]
+* [FAQ][5]
 
 For help with using **logback-android**, ask the [Logback User mailing list](http://logback.qos.ch/mailinglist.html).
 
- [1]: http://logback.qos.ch
- [3]: http://tony19.github.com/logback-android
- [4]: https://github.com/tony19/logback-android/wiki/Changelog
- [5]: http://logback.qos.ch/manual/index.html
- [6]: http://tony19.github.com/logback-android/doc/1.1.1-4/
- [9]: https://bitbucket.org/tony19/logback-android-jar/downloads/logback-android-1.1.1-4.jar
- [10]: http://search.maven.org/remotecontent?filepath=org/slf4j/slf4j-api/1.7.6/slf4j-api-1.7.6.jar
- [11]: https://github.com/tony19/logback-android/wiki/Appender-Notes
- [12]: https://github.com/tony19/logback-android/wiki/FAQ
- [13]: https://github.com/tony19/logback-android/wiki/Appender-Notes#fileappender
- [14]: https://github.com/tony19/logback-android/wiki/Appender-Notes#smtpappender
- [15]: https://github.com/tony19/logback-android/wiki/Appender-Notes#socketappender-syslogappender
- [16]: https://github.com/tony19/logback-android/wiki/Appender-Notes#socketappender-syslogappender
- [17]: https://github.com/tony19/logback-android/wiki/Appender-Notes#dbappender
+ [1]: https://github.com/tony19/logback-android/wiki/Changelog
+ [2]: http://logback.qos.ch/manual/index.html
+ [3]: http://tony19.github.com/logback-android/doc/1.1.1-4/
+ [4]: https://github.com/tony19/logback-android/wiki/Appender-Notes
+ [5]: https://github.com/tony19/logback-android/wiki/FAQ
+ [6]: https://github.com/tony19/logback-android/wiki/Appender-Notes#fileappender
+ [7]: https://github.com/tony19/logback-android/wiki/Appender-Notes#smtpappender
+ [8]: https://github.com/tony19/logback-android/wiki/Appender-Notes#socketappender-syslogappender
+ [9]: https://github.com/tony19/logback-android/wiki/Appender-Notes#socketappender-syslogappender
+ [10]: https://github.com/tony19/logback-android/wiki/Appender-Notes#dbappender
