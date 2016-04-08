@@ -1,3 +1,10 @@
+### 1.1.1-5
+_08-APR-2016_
+ * **[FIX]** Fix deadlock in `LogcatAppender` ([Issue #104](https://github.com/tony19/logback-android/issues/104))
+ * **[NEW]** Allow specifying locale in date conversion pattern ([Issue #87](https://github.com/tony19/logback-android/issues/87))
+ * Remove deprecated color converters
+ * Add Gradle build support
+
 ### 1.1.1-4
 _21-JUN-2015_
  * **[FIX]** Fix `ConcurrentModificationException` when using multidex ([Issue #94](https://github.com/tony19/logback-android/issues/94))
