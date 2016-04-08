@@ -116,11 +116,15 @@ This appender requires the [`INTERNET`](http://developer.android.com/reference/a
 
 The `SMTPAppender` sends emails silently (and [asynchronously](http://logback.qos.ch/manual/appenders.html#smtpAsynchronousSending)) on Android. No user interaction is required.
 
-To use the `SMTPAppender`, you must include [`javamail-android`](https://code.google.com/p/javamail-android/downloads/list) in your application class path:
+To use the `SMTPAppender`, add the following dependencies:
 
- * activation.jar
- * additional.jar
- * mail.jar
+```groovy
+// app/build.gradle
+dependencies {
+    compile 'com.sun.mail:android-mail:1.5.5'
+    compile 'com.sun.mail:android-activation:1.5.5'
+}
+```
 
 Otherwise, the appender will not initialize properly, and the following error will be seen in logcat during configuration:
 
@@ -129,8 +133,6 @@ I/System.out(919): 17:44:30,811 |-ERROR in ch.qos.logback.core.joran.action.Appe
 I/System.out(919): 	at ch.qos.logback.core.util.DynamicClassLoadingException: Failed to instantiate type ch.qos.logback.classic.net.SMTPAppender
 [snip...]
 ```
-
-Do not include the standard Sun/Oracle JavaMail API or JavaBeans activation framework (indicated in the [manual](http://logback.qos.ch/manual/appenders.html#SMTPAppender)) as they require packages not available in Android.
 
 *Example:*
 ```xml
