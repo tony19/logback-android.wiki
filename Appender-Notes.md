@@ -236,6 +236,8 @@ Configuration can fail with the [`NetworkOnMainThreadException`](http://develope
 ```xml
 <configuration>
   <appender name="DB" class="ch.qos.logback.classic.android.SQLiteAppender">
+    <!-- maxHistory support added in 1.1.1-6 -->
+    <maxHistory>7 days</maxHistory>
   </appender>
   
   <root level="DEBUG" >
