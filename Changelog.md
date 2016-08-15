@@ -1,3 +1,7 @@
+### 1.1.1-6
+_14-AUG-2016_
+ * **[NEW]** Add support for `maxHistory` to `SQLiteAppender` ([Issue #123](https://github.com/tony19/logback-android/issues/123))
+
 ### 1.1.1-5
 _08-APR-2016_
  * **[FIX]** Fix deadlock in `LogcatAppender` ([Issue #104](https://github.com/tony19/logback-android/issues/104))
