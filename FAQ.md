@@ -94,6 +94,8 @@ Make sure to specify the *absolute path* to a location that your application has
 
 To write to the SD card, your application must have the [`WRITE_EXTERNAL_STORAGE`](http://developer.android.com/reference/android/Manifest.permission.html#WRITE_EXTERNAL_STORAGE) permission.
 
+Solution for users with Android 6+ is [`here`](http://stackoverflow.com/questions/40087355/android-mkdirs-not-working).
+
 #### Why won't my `ConsoleAppender` output to `logcat`?
 
 The `LogcatAppender` is recommended over `ConsoleAppender`, but you may still use the `ConsoleAppender` if you wish.
