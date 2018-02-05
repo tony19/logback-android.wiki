@@ -1,4 +1,4 @@
-### *NOTE: This page is no longer maintained and will be removed in the near future. Refer to [Releases](https://github.com/tony19/logback-android/releases) instead*
+### *NOTE: This page is no longer maintained and will be removed in the near future. Refer to [Releases](https://github.com/tony19/logback-android/releases) instead.*
 
 ### 1.1.1-6
 _14-AUG-2016_
