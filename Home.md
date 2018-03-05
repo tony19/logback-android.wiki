@@ -1,7 +1,7 @@
 Contents
 --------
  * [Configuration via XML](#configuration-via-xml)
-  * [AndroidManifest.xml](#androidmanifestxml)
+  * [AndroidManifest.xml (DEPRECATED)](#androidmanifestxml)
   * [Initialization search path](#initialization-search-path)
  * [Configuration in code](#configuration-in-code)
  * [ProGuard](#proguard)
@@ -94,7 +94,9 @@ Configuration via XML
 </configuration>
 ```
 
-#### AndroidManifest.xml
+#### AndroidManifest.xml (DEPRECATED)
+**This feature will be removed in `v_1.1.1-10`. Move those configurations into separate files, or configure the logs programmatically instead.**
+
 `logback-android` also supports configuration XML within your application's `AndroidManifest.xml` (requires setting up your [initialization search path](#initialization-search-path)). Simply put the configuration XML inside the `<manifest>/<logback>` element as shown in the example below.
 
 *Example:*
