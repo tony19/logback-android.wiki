@@ -248,6 +248,8 @@ Configuration can fail with the [`NetworkOnMainThreadException`](http://develope
 
 ***
 ### [`AsyncAppender`](http://logback.qos.ch/manual/appenders.html#AsyncAppender)
+Note that `AsyncAppender` supports only one child appender.
+
 To properly shutdown the `AsyncAppender` (to reclaim the worker thread and flush the logging events), make sure to [stop the logger context](http://logback.qos.ch/manual/configuration.html#stopContext) in [`Activity#onDestroy()`](http://developer.android.com/reference/android/app/Activity.html#onDestroy\(\)).
 
 ```java
@@ -424,6 +426,7 @@ public class MainActivity extends Activity {
 //    asyncAppender.setDiscardingThreshold(0);
 //    asyncAppender.setQueueSize(256);
 
+    // NOTE: asyncAppender takes only one child appender
     asyncAppender.addAppender(fileAppender);
     asyncAppender.start();
 
