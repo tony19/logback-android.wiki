@@ -96,7 +96,7 @@ Configuration via XML
 
 #### Special properties for XML config
 
-  * `DATA_DIR` - The current user's internal files directory. *Note this is not the user's data directory despite the name. This variable will be renamed in a future release for clarity.*
+  * `DATA_DIR` - The current user's [internal files directory](https://developer.android.com/reference/android/content/Context.html#getFilesDir()). *Note this is not the user's data directory despite the name. This variable will be renamed in a future release for clarity.*
   * `EXT_DIR` - The current user's external storage directory **if mounted**. If not mounted, this is `null`. **Usage:** `${EXT_DIR:-DATA_DIR}`, which specifies the external storage directory if mounted. Otherwise, the internal files directory.
   * `PACKAGE_NAME` - The application package name (from `AndroidManifest.xml`)
   * `VERSION_NAME` - The application version name (from `AndroidManifest.xml`)
