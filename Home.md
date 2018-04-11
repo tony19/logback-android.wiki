@@ -1,7 +1,6 @@
 Contents
 --------
  * [Configuration via XML](#configuration-via-xml)
-  * [AndroidManifest.xml (DEPRECATED)](#androidmanifestxml)
   * [Initialization search path](#initialization-search-path)
  * [Configuration in code](#configuration-in-code)
  * [ProGuard](#proguard)
@@ -101,65 +100,6 @@ Configuration via XML
   * `PACKAGE_NAME` - The application package name (from `AndroidManifest.xml`)
   * `VERSION_NAME` - The application version name (from `AndroidManifest.xml`)
   * `VERSION_CODE` - The application version code (from `AndroidManifest.xml`)
-
-#### AndroidManifest.xml (DEPRECATED)
-**This feature will be removed in `v_1.1.1-10`. Move those configurations into separate files, or configure the logs programmatically instead.**
-
-`logback-android` also supports configuration XML within your application's `AndroidManifest.xml` (requires setting up your [initialization search path](#initialization-search-path)). Simply put the configuration XML inside the `<manifest>/<logback>` element as shown in the example below.
-
-*Example:*
-
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example"
-    android:versionCode="1"
-    android:versionName="1.0" >
-
-    <uses-sdk
-        android:minSdkVersion="8"
-        android:targetSdkVersion="16" />
-
-    <application
-        android:allowBackup="true"
-        android:icon="@drawable/ic_launcher"
-        android:label="@string/app_name"
-        android:theme="@style/AppTheme" >
-        <activity
-            android:name="com.example.MainActivity"
-            android:label="@string/app_name" >
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-    </application>
-
-    <logback>
-        <configuration>
-          <appender
-              name="LOGCAT"
-              class="ch.qos.logback.classic.android.LogcatAppender" >
-              <tagEncoder>
-                  <pattern>%logger{0}</pattern>
-              </tagEncoder>
-              <encoder>
-                  <pattern>[ %thread ] %msg%n</pattern>
-              </encoder>
-          </appender>
-
-          <root level="WARN" >
-              <appender-ref ref="LOGCAT" />
-          </root>
-        </configuration>
-    </logback>
-
-</manifest>
-```
-
-##### Android Lint Preferences
-If you enter configuration XML in `AndroidManifest.xml`, the Android SDK r21+ emits an error message by default due to the `android` namespace prefix missing from the `logback-android` configuration elements. To resolve this, change the _Severity_ level for **MissingPrefix** in your project's Android Lint preferences from Eclipse.
-
 
 #### Initialization search path
 Even though `assets/logback.xml` is the first configuration loaded, this file could include other configuration files from within your JAR or from the host filesystem. This is achieved with the `<includes>` tag, containing a list of **optional** `<include>` tags (i.e., no error is thrown for nonexistent resources/files). The first `<include>` tag that points to an existent resource/file causes the remainder of the list to be ignored.
