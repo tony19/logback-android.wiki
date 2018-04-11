@@ -1,7 +1,8 @@
 Contents
 --------
  * [Configuration via XML](#configuration-via-xml)
-  * [Initialization search path](#initialization-search-path)
+   * [Special properties](#special-properties-for-xml-config)
+   * [Initialization search path](#initialization-search-path)
  * [Configuration in code](#configuration-in-code)
  * [ProGuard](#proguard)
  * [Other Documentation](#other-documentation)
