@@ -96,6 +96,8 @@ Configuration via XML
 
 #### Special properties for XML config
 
+*Note these special properties are initialized when the first logger is instantiated (i.e., via `LoggerFactory.getLogger()`), but that must be done when the application context is available (e.g., in the `onCreate` method of your `Application` class or at any point thereafter). Otherwise, the special properties will resolve to empty strings.*
+
   * `DATA_DIR` - The current user's [internal files directory](https://developer.android.com/reference/android/content/Context.html#getFilesDir()). *Note this is not the application data directory despite the name. This variable will be renamed in a future release for clarity.*
   * `EXT_DIR` - The [external storage directory](https://developer.android.com/reference/android/os/Environment.html#getExternalStorageDirectory()) **if mounted** (e.g., if the SD card is inserted). If not mounted, this is `null`. **Usage:** `${EXT_DIR:-${DATA_DIR}}`, which specifies the external storage directory if mounted. Otherwise, the internal files directory.
   * `PACKAGE_NAME` - The application package name (from `AndroidManifest.xml`)
