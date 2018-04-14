@@ -114,7 +114,6 @@ Even though `assets/logback.xml` is the first configuration loaded, this file co
   <includes>
     <include file="/sdcard/foo.xml"/>
     <include resource="assets/config/test.xml"/>
-    <include resource="AndroidManifest.xml"/>
   </includes>
 </configuration>
 ```
@@ -126,7 +125,6 @@ Prior to `v1.0.8-1`, the initialization search path was hard-coded, and that can
   <includes>
     <include file="/sdcard/logback/logback-test.xml"/>
     <include file="/sdcard/logback/logback.xml"/>
-    <include resource="AndroidManifest.xml"/>
     <include resource="assets/logback-test.xml"/>
     <include resource="assets/logback.xml"/>
   </includes>
