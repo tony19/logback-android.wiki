@@ -270,7 +270,7 @@ The `logging_event_exception` table contains the following fields:
 The names of the tables and columns can be customized by calling [`SQLiteAppender#setDbNameResolver()`](http://tony19.github.io/logback-android/doc/1.1.1-11/ch/qos/logback/classic/android/SQLiteAppender.html#setDbNameResolver-ch.qos.logback.classic.db.names.DBNameResolver-) with a custom implementation of [`DBNameResolver`](http://tony19.github.io/logback-android/doc/1.1.1-11/index.html?ch/qos/logback/classic/db/names/DBNameResolver.html). A built-in resolver that adds custom prefixes/suffixes is [`SimpleDBNameResolver`](http://tony19.github.io/logback-android/doc/1.1.1-11/ch/qos/logback/classic/db/names/SimpleDBNameResolver.html).
 
 ### Database filename
-The exact location (e.g., an absolute path including filename) of the SQLite database can be set via [`SQLiteAppender#setFilename()`](http://tony19.github.io/logback-android/doc/1.1.1-11/ch/qos/logback/classic/android/SQLiteAppender.html#setFilename-java.lang.String-). If no name is set, the filename defaults to `<context database directory>/logback.db` (obtained from [`android.content.Context#getDatabasePath()`](https://developer.android.com/reference/android/content/Context.html#getDatabasePath(java.lang.String)) (e.g., `/com.github.tony19.app/data/databases/logback.db`).
+The exact location (e.g., an absolute path including filename) of the SQLite database can be set via [`SQLiteAppender#setFilename()`](http://tony19.github.io/logback-android/doc/1.1.1-11/ch/qos/logback/classic/android/SQLiteAppender.html#setFilename-java.lang.String-). If no name is set, the filename defaults to `<context database directory>/logback.db`, obtained from [`android.content.Context#getDatabasePath()`](https://developer.android.com/reference/android/content/Context.html#getDatabasePath(java.lang.String)) (e.g., `/com.github.tony19.app/data/databases/logback.db`).
 
 ### Log cleanup
 By default, logs have *no* expiration, so logs are persisted until the database file is manually deleted. Setting an expiration with [`SQLiteAppender#setMaxHistory()`](http://tony19.github.io/logback-android/doc/1.1.1-11/ch/qos/logback/classic/android/SQLiteAppender.html#setMaxHistory-java.lang.String-) allows log cleanup to be performed to save disk space. The oldest logs (logs that exceed the specified expiry) would be deleted in between log events and at application startup.
@@ -283,7 +283,7 @@ By default, logs have *no* expiration, so logs are persisted until the database 
     <!-- maxHistory support added in 1.1.1-6. Cleanup logs older than a week. -->
     <maxHistory>7 days</maxHistory>
 
-    <!-- location of db filename (default is <context data dir>/data/databases/logback.db) -->
+    <!-- location of db filename (default is <context database dir>/logback.db) -->
     <filename>/path/to/my/sqlite.db</filename>
 
     <!-- customize names of DB/tables/columns -->
