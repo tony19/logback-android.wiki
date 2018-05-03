@@ -280,8 +280,17 @@ By default, logs have *no* expiration, so logs are persisted until the database 
 ```xml
 <configuration>
   <appender name="DB" class="ch.qos.logback.classic.android.SQLiteAppender">
-    <!-- maxHistory support added in 1.1.1-6 -->
+    <!-- maxHistory support added in 1.1.1-6. Cleanup logs older than a week. -->
     <maxHistory>7 days</maxHistory>
+
+    <!-- location of db filename (default is <context data dir>/data/databases/logback.db) -->
+    <filename>/path/to/my/sqlite.db</filename>
+
+    <!-- customize names of DB/tables/columns -->
+    <dbNameResolver class="com.foo.MyDBNameResolver" />
+
+    <!-- customize log cleanup (default is to delete log entries older than maxHistory) -->
+    <logCleaner class="com.foo.MyLogCleaner" />
   </appender>
   
   <root level="DEBUG" >
