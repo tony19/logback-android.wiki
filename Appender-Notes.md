@@ -233,7 +233,7 @@ Configuration can fail with the [`NetworkOnMainThreadException`](http://develope
 
 
 ### Tables
-`SQLiteAppender` automatically creates three tables (if needed) in a SQLite database: `logging_event`, `logging_event_property` and `logging_event_exception`.
+`SQLiteAppender` automatically creates three tables (if nonexistent) in a SQLite database: `logging_event`, `logging_event_property` and `logging_event_exception`.
 
 The `logging_event` table contains the following fields:
 
