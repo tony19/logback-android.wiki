@@ -240,10 +240,10 @@ The `logging_event` table contains the following fields:
 |Field|Type|Description|
 |-----|-----|-----------|
 |`timestamp`|`big int`|The timestamp that was valid at the logging event's creation.|
-|`formatted_message`|`text`|The message that has been added to the logging event, after formatting with org.slf4j.impl.MessageFormatter, in case objects were passed along with the message.|
+|`formatted_message`|`text`|The message that has been added to the logging event, after formatting with `org.slf4j.impl.MessageFormatter`, in case objects were passed along with the message.|
 |`logger_name`|`varchar`|The name of the logger used to issue the logging request.|
 |`level_string`|`varchar`|The level of the logging event.|
-|`reference_flag`|`smallint`|This field is used by logback to identify logging events that have an exception or MDC property values associated.<br><br>Its value is computed by `ch.qos.logback.classic.db.DBHelper`. A logging event that contains MDC or Context properties has a flag number of 1. One that contains an exception has a flag number of 2. A logging event that contains both elements has a flag number of 3.|
+|`reference_flag`|`smallint`|This field is used by logback to identify logging events that have an exception or MDC property values associated.<br><br>Its value is computed by `ch.qos.logback.classic.db.DBHelper`. A logging event that contains MDC or Context properties has a flag number of `1`. One that contains an exception has a flag number of `2`. A logging event that contains both elements has a flag number of `3`.|
 |`caller_filename`|`varchar`|The name of the file where the logging request was issued.|
 |`caller_class`|`varchar`|The class where the logging request was issued.|
 |`caller_method`|`varchar`|The name of the method where the logging request was issued.|
