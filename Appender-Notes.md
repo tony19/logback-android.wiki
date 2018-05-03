@@ -231,7 +231,51 @@ Configuration can fail with the [`NetworkOnMainThreadException`](http://develope
 ***
 ### `SQLiteAppender`
 
-*Example:*
+
+### Tables
+`SQLiteAppender` automatically creates three tables (if needed) in a SQLite database: `logging_event`, `logging_event_property` and `logging_event_exception`.
+
+The `logging_event` table contains the following fields:
+
+|Field|Type|Description|
+|-----|-----|-----------|
+|`timestamp`|`big int`|The timestamp that was valid at the logging event's creation.|
+|`formatted_message`|`text`|The message that has been added to the logging event, after formatting with org.slf4j.impl.MessageFormatter, in case objects were passed along with the message.|
+|`logger_name`|`varchar`|The name of the logger used to issue the logging request.|
+|`level_string`|`varchar`|The level of the logging event.|
+|`reference_flag`|`smallint`|This field is used by logback to identify logging events that have an exception or MDC property values associated.<br><br>Its value is computed by `ch.qos.logback.classic.db.DBHelper`. A logging event that contains MDC or Context properties has a flag number of 1. One that contains an exception has a flag number of 2. A logging event that contains both elements has a flag number of 3.|
+|`caller_filename`|`varchar`|The name of the file where the logging request was issued.|
+|`caller_class`|`varchar`|The class where the logging request was issued.|
+|`caller_method`|`varchar`|The name of the method where the logging request was issued.|
+|`caller_line`|`char`|The line number where the logging request was issued.|
+|`event_id`|`int`|The database id of the logging event.|
+
+The `logging_event_property` is used to store the keys and values contained in the MDC or the Context. It contains these fields:
+
+|Field|Type|Description|
+|-----|-----|-----------|
+|`event_id`|`int`|The database id of the logging event.|
+|`mapped_key`|`varchar`|The key of the MDC property|
+|`mapped_value`|`text`|The value of the MDC property|
+
+The `logging_event_exception` table contains the following fields:
+
+|Field|Type|Description|
+|-----|-----|-----------|
+|`event_id`|`int`|The database id of the logging event.|
+|`i`|`smallint`|The index of the line in the full stack trace.|
+|`trace_line`|`varchar`|The corresponding line|
+
+### Custom Names
+The names of the tables and columns can be customized by calling [`SQLiteAppender#setDbNameResolver()`](http://tony19.github.io/logback-android/doc/1.1.1-11/ch/qos/logback/classic/android/SQLiteAppender.html#setDbNameResolver-ch.qos.logback.classic.db.names.DBNameResolver-) with a custom implementation of [`DBNameResolver`](http://tony19.github.io/logback-android/doc/1.1.1-11/index.html?ch/qos/logback/classic/db/names/DBNameResolver.html). A built-in resolver that adds custom prefixes/suffixes is [`SimpleDBNameResolver`](http://tony19.github.io/logback-android/doc/1.1.1-11/ch/qos/logback/classic/db/names/SimpleDBNameResolver.html).
+
+### Database filename
+The exact location (e.g., an absolute path including filename) of the SQLite database can be set via [`SQLiteAppender#setFilename()`](http://tony19.github.io/logback-android/doc/1.1.1-11/ch/qos/logback/classic/android/SQLiteAppender.html#setFilename-java.lang.String-). If no name is set, the filename defaults to `<context database directory>/logback.db` (obtained from [`android.content.Context#getDatabasePath()`](https://developer.android.com/reference/android/content/Context.html#getDatabasePath(java.lang.String)) (e.g., `/com.github.tony19.app/data/databases/logback.db`).
+
+### Log cleanup
+By default, logs have *no* expiration, so logs are persisted until the database file is manually deleted. Setting an expiration with [`SQLiteAppender#setMaxHistory()`](http://tony19.github.io/logback-android/doc/1.1.1-11/ch/qos/logback/classic/android/SQLiteAppender.html#setMaxHistory-java.lang.String-) allows log cleanup to be performed to save disk space. The oldest logs (logs that exceed the specified expiry) would be deleted in between log events and at application startup.
+
+### Example XML config
 
 ```xml
 <configuration>
