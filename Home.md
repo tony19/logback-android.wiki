@@ -204,7 +204,7 @@ public class MainActivity extends Activity {
     // reset the default context (which may already have been initialized)
     // since we want to reconfigure it
     LoggerContext lc = (LoggerContext)LoggerFactory.getILoggerFactory();
-    lc.reset();
+    lc.stop();
 
     // setup FileAppender
     PatternLayoutEncoder encoder1 = new PatternLayoutEncoder();
@@ -247,7 +247,7 @@ private void configureLogbackByFilePath() {
   // reset the default context (which may already have been initialized)
   // since we want to reconfigure it
   LoggerContext lc = (LoggerContext)LoggerFactory.getILoggerFactory();
-  lc.reset();
+  lc.stop();
 
   JoranConfigurator config = new JoranConfigurator();
   config.setContext(lc);
@@ -284,7 +284,7 @@ private void configureLogbackByString() {
   // reset the default context (which may already have been initialized)
   // since we want to reconfigure it
   LoggerContext lc = (LoggerContext)LoggerFactory.getILoggerFactory();
-  lc.reset();
+  lc.stop();
 
   JoranConfigurator config = new JoranConfigurator();
   config.setContext(lc);
