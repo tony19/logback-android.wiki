@@ -69,7 +69,7 @@ private void configureLogbackDirectly() {
     // reset the default context (which may already have been initialized)
     // since we want to reconfigure it
     LoggerContext context = (LoggerContext) LoggerFactory.getILoggerFactory();
-    context.reset();
+    context.stop();
 
     final String LOG_DIR = "/sdcard/logback";
 
@@ -385,7 +385,7 @@ public class MainActivity extends Activity {
     // reset the default context (which may already have been initialized)
     // since we want to reconfigure it
     LoggerContext lc = (LoggerContext)LoggerFactory.getILoggerFactory();
-    lc.reset();
+    lc.stop();
 
     JoranConfigurator config = new JoranConfigurator();
     config.setContext(lc);
@@ -453,7 +453,7 @@ public class MainActivity extends Activity {
     // reset the default context (which may already have been initialized)
     // since we want to reconfigure it
     LoggerContext lc = (LoggerContext)LoggerFactory.getILoggerFactory();
-    lc.reset();
+    lc.stop();
 
     // setup FileAppender
     PatternLayoutEncoder encoder1 = new PatternLayoutEncoder();
