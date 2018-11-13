@@ -315,6 +315,15 @@ protected void onDestroy() {
 }
 ```
 
+OR add a [`<shutdownHook/>`](https://logback.qos.ch/manual/configuration.html#shutdownHook) in your XML configuration:
+
+```xml
+<configuration>
+   <shutdownHook/>
+  ....
+</configuration>
+```
+
 #### Configuration by in-memory XML string
 *Example: Asynchoronous `FileAppender`*
 
