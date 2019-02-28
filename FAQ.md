@@ -27,9 +27,6 @@ I try to keep them in sync as much as possible, but schedules can slip (sorry).
 #### How do I contribute?
 Feel free to submit a [pull request](https://help.github.com/articles/using-pull-requests). Or attach a patch to an enhancement request in [JIRA](https://tony19.atlassian.net/browse/LBANDROID).
 
-#### Where do I report issues? JIRA or GitHub?
-I prefer [JIRA](https://tony19.atlassian.net/browse/LBANDROID), but you can use either for now. I'll probably migrate completely to JIRA at some point.
-
 #### How do I troubleshoot my configuration XML?
 You can enable debugging messages during the configuration phase, which prints to `stdout` (tagged with `System.out` in logcat), using one of the following methods.
 
