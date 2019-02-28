@@ -21,6 +21,8 @@ where `x.x.x` is the version of `logback` proper from which this version of `log
 
 For example, `logback-android-1.0.6-1` and `logback-android-1.0.6-2` are based on `logback-1.0.6`.
 
+As of `v2.0.0`, `-N` is no longer used in the version.
+
 #### Why isn't `logback-android` at the same version level as `logback`?
 I try to keep them in sync as much as possible, but schedules can slip (sorry).
 
