@@ -20,5 +20,5 @@
  [14]: https://github.com/tony19/logback-android/wiki/Appender-Notes#wiki-smtpappender
  [15]: https://github.com/tony19/logback-android/wiki/Appender-Notes#wiki-socketappender-syslogappender
  [16]: https://github.com/tony19/logback-android/wiki/Appender-Notes#wiki-sqliteappender
- [17]: https://github.com/tony19/logback-android/blob/master/LICENSE.md
+ [17]: https://github.com/tony19/logback-android/blob/master/LICENSE
  [18]: https://github.com/tony19/logback-android/wiki/Appender-Notes#wiki-asyncappender
