@@ -166,7 +166,7 @@ public class MainActivity extends Activity {
   }
 
 }
-```### 
+```
 
 *Example: Configures appenders directly*
 
