@@ -356,22 +356,11 @@ If you don't use the mailing features of `logback` (i.e., the `SMTPAppender`), y
 
 * [Stack Overflow questions tagged with `[logback][android]`](https://stackoverflow.com/questions/tagged/logback+android)
 * [GitHub discussions](https://github.com/tony19/logback-android/discussions)
-* [logback-android Javadoc][3]
-* [logback manual][2]
-* [Appender Notes][4]
-  * [`FileAppender`][6]
-  * [`SMTPAppender`][7]
-  * [`SocketAppender`][8], [`SyslogAppender`][9]
-  * [`DBAppender`][10]
-* [Releases][1]
-* [FAQ][5]
-
- [1]: https://github.com/tony19/logback-android/releases
- [2]: http://logback.qos.ch/manual/index.html
- [4]: https://github.com/tony19/logback-android/wiki/Appender-Notes
- [5]: https://github.com/tony19/logback-android/wiki/FAQ
- [6]: https://github.com/tony19/logback-android/wiki/Appender-Notes#fileappender
- [7]: https://github.com/tony19/logback-android/wiki/Appender-Notes#smtpappender
- [8]: https://github.com/tony19/logback-android/wiki/Appender-Notes#socketappender-syslogappender
- [9]: https://github.com/tony19/logback-android/wiki/Appender-Notes#socketappender-syslogappender
- [10]: https://github.com/tony19/logback-android/wiki/Appender-Notes#dbappender
+* [logback manual](http://logback.qos.ch/manual/index.html)
+* [Appender Notes](https://github.com/tony19/logback-android/wiki/Appender-Notes)
+  * [`FileAppender`](https://github.com/tony19/logback-android/wiki/Appender-Notes#fileappender)
+  * [`SMTPAppender`](https://github.com/tony19/logback-android/wiki/Appender-Notes#smtpappender)
+  * [`SocketAppender`](https://github.com/tony19/logback-android/wiki/Appender-Notes#socketappender-syslogappender), [`SyslogAppender`](https://github.com/tony19/logback-android/wiki/Appender-Notes#socketappender-syslogappender)
+  * [`DBAppender`](https://github.com/tony19/logback-android/wiki/Appender-Notes#dbappender)
+* [Releases](https://github.com/tony19/logback-android/releases)
+* [FAQ](https://github.com/tony19/logback-android/wiki/FAQ)
