@@ -1,10 +1,12 @@
  * [Configuration via XML](#configuration-via-xml)
+   * [XML Validation](#xml-validation)
+   * [XML Examples](#xml-examples)
    * [Special properties](#special-properties-for-xml-config)
    * [Initialization search path](#initialization-search-path)
  * [Configuration in code](#configuration-in-code)
+   * [Code Examples](#code-examples)
  * [ProGuard](#proguard)
- * [Other Documentation](#other-documentation)
- * [Build](#build)
+ * [Resources](#resources)
 
 # Configuration via XML
 
@@ -30,7 +32,7 @@ When viewing `logback.xml` from [Android Studio](https://developer.android.com/s
 
 When viewing `logback.xml` in [VS Code](https://code.visualstudio.com/), use [RedHat's XML extension](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-xml), which automatically fetches the remote XML schema definition.
 
-## Examples
+## XML Examples
 
 *Example 1: Basic configuration (single destination)*
 
@@ -169,7 +171,7 @@ Prior to `v1.0.8-1`, the initialization search path was hard-coded, and that can
 
 If you prefer code-based configuration instead of the XML method above, you can use the `logback` classes directly to initialize `logback-android` as shown in the following examples. Note the direct usage of `logback` classes removes the advantage of the facade provided by SLF4J.
 
-## Examples
+## Code Examples
 
 *Example: Uses `BasicLogcatConfigurator` to redirect to logcat*
 
@@ -333,7 +335,7 @@ private void configureLogbackByString() {
 ```
 
 
-## ProGuard
+# ProGuard
 
 When optimizing your application with [ProGuard](http://developer.android.com/tools/help/proguard.html), include the following rules to prevent `logback-android` and SLF4J calls from being removed (unless that's desired):
 
