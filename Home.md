@@ -1,5 +1,3 @@
-Contents
---------
  * [Configuration via XML](#configuration-via-xml)
    * [Special properties](#special-properties-for-xml-config)
    * [Initialization search path](#initialization-search-path)
@@ -8,14 +6,31 @@ Contents
  * [Other Documentation](#other-documentation)
  * [Build](#build)
 
-
-
-Configuration via XML
----------------------
+# Configuration via XML
 
 `logback-android` can be configured simply by creating `assets/logback.xml`, containing [configuration XML](http://logback.qos.ch/manual/configuration.html#syntax). This file is read automatically upon loading the first logger from your code. Additional code configuration is *not* necessary.
 
-Using the official [`logback-android` XML schema definition](https://cdn.jsdelivr.net/gh/tony19/logback-android/logback.xsd) file is recommended for autocompletion and hints in the configuration XML.
+## XML Validation
+
+Using the official [`logback-android` XML schema definition](https://cdn.jsdelivr.net/gh/tony19/logback-android/logback.xsd) file is recommended for XML validation, autocompletion, and hints in the configuration XML.
+
+Add the `xmlns`, `xmlns:xsi`, and `xsi:schemaLocation` attributes to `<configuration>` as shown below:
+
+```xml
+<configuration
+  xmlns="https://tony19.github.io/logback-android/xml"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="https://tony19.github.io/logback-android/xml https://cdn.jsdelivr.net/gh/tony19/logback-android/logback.xsd"
+>
+  ...
+</configuration>
+```
+
+When viewing `logback.xml` from [Android Studio](https://developer.android.com/studio) (or other JetBrains IDEs), hover the `xsi:schemaLocation`'s URI (which appears in red) to reveal the red light-bulb hint, and select `Fetch remote resource`.
+
+When viewing `logback.xml` in [VS Code](https://code.visualstudio.com/), use [RedHat's XML extension](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-xml), which automatically fetches the remote XML schema definition.
+
+## Examples
 
 *Example 1: Basic configuration (single destination)*
 
@@ -104,7 +119,7 @@ Using the official [`logback-android` XML schema definition](https://cdn.jsdeliv
 </configuration>
 ```
 
-#### Special properties for XML config
+## Special properties for XML config
 
 *Note these special properties are initialized when the first logger is instantiated (i.e., via `LoggerFactory.getLogger()`), but that must be done when the application context is available (e.g., in the `onCreate` method of your `Application` class or at any point thereafter). Otherwise, the special properties will resolve to empty strings.*
 
@@ -114,7 +129,7 @@ Using the official [`logback-android` XML schema definition](https://cdn.jsdeliv
   * `VERSION_NAME` - The application version name (from `AndroidManifest.xml`)
   * `VERSION_CODE` - The application version code (from `AndroidManifest.xml`)
 
-#### Initialization search path
+## Initialization search path
 Even though `assets/logback.xml` is the first configuration loaded, this file could include other configuration files from within your JAR or from the host filesystem. This is achieved with the `<includes>` tag, containing a list of **optional** `<include>` tags (i.e., no error is thrown for nonexistent resources/files). The first `<include>` tag that points to an existent resource/file causes the remainder of the list to be ignored.
 
 *Example:*
@@ -150,10 +165,11 @@ Prior to `v1.0.8-1`, the initialization search path was hard-coded, and that can
 ```
 
 
-Configuration in Code
----------------------
+# Configuration in Code
 
 If you prefer code-based configuration instead of the XML method above, you can use the `logback` classes directly to initialize `logback-android` as shown in the following examples. Note the direct usage of `logback` classes removes the advantage of the facade provided by SLF4J.
+
+## Examples
 
 *Example: Uses `BasicLogcatConfigurator` to redirect to logcat*
 
@@ -317,8 +333,8 @@ private void configureLogbackByString() {
 ```
 
 
-ProGuard
---------
+## ProGuard
+
 When optimizing your application with [ProGuard](http://developer.android.com/tools/help/proguard.html), include the following rules to prevent `logback-android` and SLF4J calls from being removed (unless that's desired):
 
 ```
@@ -334,8 +350,10 @@ If you don't use the mailing features of `logback` (i.e., the `SMTPAppender`), y
 ```
 
 
-Other Documentation
--------------------
+# Resources
+
+* [Stack Overflow questions tagged with `[logback][android]`](https://stackoverflow.com/questions/tagged/logback+android)
+* [GitHub discussions](https://github.com/tony19/logback-android/discussions)
 * [logback-android Javadoc][3]
 * [logback manual][2]
 * [Appender Notes][4]
@@ -343,14 +361,12 @@ Other Documentation
   * [`SMTPAppender`][7]
   * [`SocketAppender`][8], [`SyslogAppender`][9]
   * [`DBAppender`][10]
-* [Changelog][1]
+* [Releases][1]
 * [FAQ][5]
 
-For help with using **logback-android**, ask the [Logback User mailing list](http://logback.qos.ch/mailinglist.html).
-
- [1]: https://github.com/tony19/logback-android/wiki/Changelog
+ [1]: https://github.com/tony19/logback-android/releases
  [2]: http://logback.qos.ch/manual/index.html
- [3]: http://tony19.github.com/logback-android/doc/1.1.1-4/
+ [3]: http://tony19.github.com/logback-android/doc/2.0.0/
  [4]: https://github.com/tony19/logback-android/wiki/Appender-Notes
  [5]: https://github.com/tony19/logback-android/wiki/FAQ
  [6]: https://github.com/tony19/logback-android/wiki/Appender-Notes#fileappender
