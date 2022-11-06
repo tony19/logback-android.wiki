@@ -368,7 +368,6 @@ If you don't use the mailing features of `logback` (i.e., the `SMTPAppender`), y
 
  [1]: https://github.com/tony19/logback-android/releases
  [2]: http://logback.qos.ch/manual/index.html
- [3]: http://tony19.github.com/logback-android/doc/2.0.0/
  [4]: https://github.com/tony19/logback-android/wiki/Appender-Notes
  [5]: https://github.com/tony19/logback-android/wiki/FAQ
  [6]: https://github.com/tony19/logback-android/wiki/Appender-Notes#fileappender
