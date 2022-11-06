@@ -15,10 +15,16 @@ Configuration via XML
 
 `logback-android` can be configured simply by creating `assets/logback.xml`, containing [configuration XML](http://logback.qos.ch/manual/configuration.html#syntax). This file is read automatically upon loading the first logger from your code. Additional code configuration is *not* necessary.
 
+Using the official [`logback-android` XML schema definition](https://cdn.jsdelivr.net/gh/tony19/logback-android/logback.xsd) file is recommended for autocompletion and hints in the configuration XML.
+
 *Example 1: Basic configuration (single destination)*
 
 ```xml
-<configuration>
+<configuration
+  xmlns="https://tony19.github.io/logback-android/xml"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="https://tony19.github.io/logback-android/xml https://cdn.jsdelivr.net/gh/tony19/logback-android/logback.xsd"
+>
   <!-- Create a file appender for a log in the application's data directory -->
   <appender name="file" class="ch.qos.logback.core.FileAppender">
     <file>/data/data/com.example/files/log/foo.log</file>
@@ -37,7 +43,11 @@ Configuration via XML
 *Example 2: Advanced configuration (multiple destinations)*
 
 ```xml
-<configuration>
+<configuration
+  xmlns="https://tony19.github.io/logback-android/xml"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="https://tony19.github.io/logback-android/xml https://cdn.jsdelivr.net/gh/tony19/logback-android/logback.xsd"
+>
   <property name="LOG_DIR" value="/data/data/com.example/files" />
 
   <!-- Create a logcat appender -->
@@ -110,7 +120,11 @@ Even though `assets/logback.xml` is the first configuration loaded, this file co
 *Example:*
 
 ```xml
-<configuration>
+<configuration
+  xmlns="https://tony19.github.io/logback-android/xml"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="https://tony19.github.io/logback-android/xml https://cdn.jsdelivr.net/gh/tony19/logback-android/logback.xsd"
+>
   <includes>
     <include file="/sdcard/foo.xml"/>
     <include resource="assets/config/test.xml"/>
@@ -121,7 +135,11 @@ Even though `assets/logback.xml` is the first configuration loaded, this file co
 Prior to `v1.0.8-1`, the initialization search path was hard-coded, and that can be recreated with this configuration:
 
 ```xml
-<configuration>
+<configuration
+  xmlns="https://tony19.github.io/logback-android/xml"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="https://tony19.github.io/logback-android/xml https://cdn.jsdelivr.net/gh/tony19/logback-android/logback.xsd"
+>
   <includes>
     <include file="/sdcard/logback/logback-test.xml"/>
     <include file="/sdcard/logback/logback.xml"/>
