@@ -1,4 +1,11 @@
-* [logback manual][5]
+
+* [Stack Overflow questions tagged with `[logback][android]`](https://stackoverflow.com/questions/tagged/logback+android)
+* [GitHub discussions](https://github.com/tony19/logback-android/discussions)
+* [logback manual](http://logback.qos.ch/manual/index.html)
+* [Releases](https://github.com/tony19/logback-android/releases)
+* [FAQ](https://github.com/tony19/logback-android/wiki/FAQ)
+* [License][17]
+
 * [Appender Notes][11]
   * [`FileAppender`][13]
   * [`RollingFileAppender`][13]
@@ -6,8 +13,6 @@
   * [`SocketAppender`, `SyslogAppender`][15]
   * [`SQLiteAppender`][16]
   * [`AsyncAppender`][18]
-* [License][17]
-* [FAQ][12]
 
  [5]: http://logback.qos.ch/manual/index.html
  [11]: https://github.com/tony19/logback-android/wiki/Appender-Notes
