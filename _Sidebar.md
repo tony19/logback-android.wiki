@@ -5,7 +5,6 @@
 * [Releases](https://github.com/tony19/logback-android/releases)
 * [FAQ](https://github.com/tony19/logback-android/wiki/FAQ)
 * [License][17]
-
 * [Appender Notes][11]
   * [`FileAppender`][13]
   * [`RollingFileAppender`][13]
