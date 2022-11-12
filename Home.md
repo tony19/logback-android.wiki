@@ -340,8 +340,13 @@ private void configureLogbackByString() {
 When optimizing your application with [ProGuard](http://developer.android.com/tools/help/proguard.html), include the following rules to prevent `logback-android` and SLF4J calls from being removed (unless that's desired):
 
 ```
--keep class ch.qos.** { *; }
--keep class org.slf4j.** { *; }
+# Issue #229
+-keepclassmembers class ch.qos.logback.classic.pattern.* { <init>(); }
+
+# The following rules should only be used if you plan to keep
+# the logging calls in your released app.
+-keepclassmembers ch.qos.logback.** { *; }
+-keepclassmembers org.slf4j.impl.** { *; }
 -keepattributes *Annotation*
 ```
 
